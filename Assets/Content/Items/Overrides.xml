@@ -57,7 +57,7 @@
         <Affliction identifier="organdamage" amount="10" />
       </StatusEffect>
       <!-- Damages the mudraptor player the same way it would damage the regular mudraptor -->
-      <StatusEffect tags="poison" type="OnUse" target="Character" duration="20">
+      <StatusEffect tags="poison" type="OnImpact" target="Character" duration="20">
         <Conditional speciesName="Mudraptor_player" />
         <Affliction identifier="organdamage" amount="10" />
       </StatusEffect>

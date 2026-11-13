@@ -38,10 +38,19 @@ namespace YAMJCS
         }
 
         public void Dispose() {
-            YAMJ.SharedDispose();
-            Appraisal.ClearCache();
-            YAMJConfig.RebuildTalentDescriptions();
-            //RaptorStrideCommand.Unregister();
+            try {
+                HarmonyInstance?.UnpatchSelf();
+            }
+            catch (Exception ex) {
+                YAMJ.Log($"Failed to unpatch Harmony: {ex}");
+            }
+            finally {
+                YAMJ.SharedDispose();
+                Appraisal.ClearCache();
+                YAMJConfig.RebuildTalentDescriptions();
+                HarmonyInstance = null;
+                PluginInstance = null;
+            }
         }
     }
 }

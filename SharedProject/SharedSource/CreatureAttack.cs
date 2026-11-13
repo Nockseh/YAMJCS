@@ -156,7 +156,7 @@ internal static class PoisonBitePatch {
 
         if (__instance.Name != "Jaw" && __instance.Name != "WaterAttack") { return; }
         if (!attacker.HasTalent(CreatureAttack.DoctorBondTalentId)) { return; }
-        if (Rand.Value() < YAMJConfig.PoisonBiteChance) { return; }
+        if (Rand.Value() > YAMJConfig.PoisonBiteChance) { return; }
 
         victim.CharacterHealth.ApplyAffliction(null, AfflictionPrefabs.Neurotoxin.Instantiate(YAMJConfig.PoisonBiteNeuro, attacker));
         victim.HealthUpdateInterval = 0f; //forces health sync

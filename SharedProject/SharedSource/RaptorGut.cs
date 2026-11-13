@@ -123,7 +123,7 @@ internal static class RaptorGut {
             if (item is null)  { continue; }
             
             // Basic Food
-            if (item.HasTag(YAMJ.BasicFood)) {
+            if (item.HasIdentifierOrTags(YAMJ.BasicFood)) {
                 hungerDelta -= YAMJConfig.BasicFoodHungerReduction;
                 item.Condition  -= YAMJConfig.BasicFoodConditionReduction * deltaTime;
                 if (item.Condition <= 0) {
@@ -131,7 +131,7 @@ internal static class RaptorGut {
                 }
             }
             // Mechanic Food
-            else if (item.HasTag(YAMJ.MechanicFood)) {
+            else if (item.HasIdentifierOrTags(YAMJ.MechanicFood)) {
                 gutContainsOre = true;
                 hungerDelta -= YAMJConfig.MechanicFoodHungerReduction;
                 item.Condition  -= YAMJConfig.MechanicFoodConditionReduction * deltaTime;
@@ -139,11 +139,11 @@ internal static class RaptorGut {
                     DigestIntoMaterials(item, inventory);
                 }
             }
-            else if (item.HasTag(YAMJ.ShrapnelAmmo)) {
+            else if (item.HasIdentifierOrTags(YAMJ.ShrapnelAmmo)) {
                 gutContainsMetal = true;
             }
             // Engineer Food
-            else if (item.HasTag(YAMJ.EngineerFood)) {
+            else if (item.HasIdentifierOrTags(YAMJ.EngineerFood)) {
                 gutContainsRad = true;
                 hungerDelta -= YAMJConfig.EngineerFoodHungerReduction;
                 item.Condition  -= YAMJConfig.EngineerFoodConditionReduction * deltaTime;
@@ -159,7 +159,7 @@ internal static class RaptorGut {
                 }
             }
             // Doctor Food
-            else if (item.HasTag(YAMJ.DoctorFood)) {
+            else if (item.HasIdentifierOrTags(YAMJ.DoctorFood)) {
                 if (item.HasTag(UnidentifiedGeneTag)) {
                     hungerDelta -= YAMJConfig.DoctorFoodHungerReduction;
                     item.Condition += YAMJConfig.DoctorFoodConditionReduction * deltaTime;

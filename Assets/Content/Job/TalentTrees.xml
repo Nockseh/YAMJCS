@@ -11,7 +11,7 @@
         <TalentOption identifier="yamjBackpack" />
       </TalentOptions>
       <TalentOptions requiredTalents="2" maxChosenTalents="5">
-        <TalentOption identifier="YAMJGuardian" />
+        <TalentOption identifier="yamjGuardianAngel" />
         <TalentOption identifier="yamjVouch" />
         <TalentOption identifier="yamjBestFriend" />
         <TalentOption identifier="yamjSpeechAdvanced" />

@@ -17,7 +17,7 @@ internal static partial class YAMJ
     internal static readonly Identifier RaptorOnlyTag = "yamjraptoronly".ToIdentifier();
     internal static readonly Identifier[] BasicFood = new Identifier[] {"food", "monsterfood", "plant"};
     internal static readonly Identifier[] MechanicFood = new Identifier[] {"ore","scrap"};
-    internal static readonly Identifier[] EngineerFood = new Identifier[] {"reactorfuel,fulgurium,thorium,uranium,uraniumore,brockite,thorianite"};
+    internal static readonly Identifier[] EngineerFood = new Identifier[] {"reactorfuel","fulgurium","thorium","uranium","uraniumore","brockite","thorianite"};
     internal static readonly Identifier[] DoctorFood = new Identifier[] {"unidentifiedgeneticmaterial", "geneticmaterial"};
     internal static readonly Identifier[] ShrapnelAmmo = new Identifier[] {"munition_core","munition_tip"};
     // vars
