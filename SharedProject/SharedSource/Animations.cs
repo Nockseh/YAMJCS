@@ -346,6 +346,81 @@ internal static class RaptorClimb {
     }
 }
 
+internal static class RaptorSwim {
+    //todo consts
+    private static float CyclesPerSecond => 0.1f;
+    private static (float Min, float Max) RangeAt(int depth) => depth switch {
+        0 => (-1f,   0.0f),
+        1 => (-0.5f, 0.5f),
+        2 => (-0.2f, 0.2f),
+        _ => (-0.8f, 0.5f)
+    };
+    private static float LagAt(int depth) {
+        return depth switch {
+            0 => 0.0f,
+            1 => MathHelper.PiOver4 * 1f,
+            2 => MathHelper.PiOver4 * 2f,
+            _ => MathHelper.PiOver4 * 3f
+        };
+    }
+    private static float TorqueAt(int depth) {
+        return depth switch {
+            0 => 7f,
+            1 => 5f,
+            2 => 3f,
+            _ => 1f
+        };
+    }
+
+    internal static bool Applies(FishAnimController animator) =>
+        YAMJConfig.AnimOverrideEnabled &&
+        YAMJ.IsPlayerRaptor(animator.Character) &&
+        animator.InWater &&
+        !animator.IsClimbing &&
+        !animator.Character.IsIncapacitated;
+        
+    private const string KickPhaseKey = "SwimKickPhase";
+
+    internal static void Update(FishAnimController animator, float deltaTime) {
+        float moveSpeed = MathF.Pow(animator.movement.Length(), 1.5f);
+        
+        float phase = animator.GetExtraField<float>(KickPhaseKey); //0f if doesn't exist yet
+        phase = MathUtils.WrapAngleTwoPi(phase + deltaTime * CyclesPerSecond * MathHelper.TwoPi * moveSpeed);
+        animator.SetExtraField(KickPhaseKey, phase);
+
+        //DriveThigh(animator, LimbType.LeftThigh, phase, moveSpeed);
+        //DriveThigh(animator, LimbType.RightThigh, phase + MathHelper.Pi, moveSpeed);
+        
+        DriveLeg(animator, LimbType.LeftThigh, phase, moveSpeed);
+        DriveLeg(animator, LimbType.RightThigh, phase + MathHelper.Pi, moveSpeed);
+    }
+
+    private static void DriveLeg(FishAnimController animator, LimbType thighType, float phase, float force) {
+        Limb? thigh = animator.GetLimb(thighType);
+        if (thigh is null) { return; }
+        LimbJoint? thisJoint = animator.LimbJoints.FirstOrDefault(joint => joint.LimbB == thigh);
+
+        int depth = 0;
+        while (thisJoint is not null && !thisJoint.IsSevered) {
+            float middle = (thisJoint.LowerLimit + thisJoint.UpperLimit) * 0.5f;
+            float halfDiff = (thisJoint.UpperLimit - thisJoint.LowerLimit) * 0.5f;
+            if (thisJoint.LimitEnabled && halfDiff > 0f) {
+                (float min, float max) = RangeAt(depth);
+                float blend = (MathF.Sin(phase - LagAt(depth)) + 1f) * 0.5f;
+                float target = middle + halfDiff * MathHelper.Lerp(min, max, blend) * animator.Dir;
+                Limb childLimb = thisJoint.LimbB;
+                childLimb.body.SmoothRotate(childLimb.body.Rotation + (target - thisJoint.JointAngle), TorqueAt(depth) * force, wrapAngle: false);
+            }
+
+            LimbJoint? nextJoint = animator.LimbJoints.FirstOrDefault(joint =>
+                joint.LimbA == thisJoint.LimbB && !joint.IsSevered
+            );
+            thisJoint = nextJoint;
+            depth++;
+        }
+    }
+}
+
 //replaces vanilla ladder climbing for player raptors with a copy that holds the body upright
 [HarmonyPatch(typeof(AnimController), nameof(AnimController.UpdateClimbing))]
 internal static class RaptorClimbReplace {
@@ -574,6 +649,16 @@ internal static class FishControllerUpdateWalkAnim {
         RaptorGait.Gait gait = RaptorGait.Current(__instance);
         RaptorGait.DriveLeg(__instance, gait, LimbType.LeftThigh, LimbType.LeftLeg, leftFoot: true);
         RaptorGait.DriveLeg(__instance, gait, LimbType.RightThigh, LimbType.RightLeg, leftFoot: false);
+    }
+}
+
+//changes swim animation to kick legs
+[HarmonyPatch(typeof(FishAnimController), nameof(FishAnimController.UpdateSineAnim))]
+internal static class RaptorSwimKickPatch {
+    private static void Postfix(FishAnimController __instance, float deltaTime) {
+        if (RaptorSwim.Applies(__instance)) {
+            RaptorSwim.Update(__instance, deltaTime);
+        }
     }
 }
 
