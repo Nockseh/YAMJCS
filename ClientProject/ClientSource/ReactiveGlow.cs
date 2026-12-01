@@ -15,8 +15,7 @@ internal static class ReactiveGlow {
             if (character.IsDead) { continue; }
 
             Limb? torso = character.AnimController?.GetLimb(LimbType.Torso);
-            LightSource? light = torso?.LightSource;
-            if (light is null) { continue; } //no light on a dedicated server, and none before the ragdoll loads
+            if (torso is null) { continue; }
             
             if (AfflictionPrefabs.Reactive is null) {
                 YAMJ.Log("ReactiveGlow: Reactive prefab is null");
@@ -29,8 +28,12 @@ internal static class ReactiveGlow {
             float strength = character.CharacterHealth.GetAfflictionStrengthByIdentifier(AfflictionIds.Reactive, false);
             float intensity = Math.Clamp(strength / maxStrength, 0f, 1f);
 
-            light.Range = REACTIVE_GLOW_RANGE * intensity;
-            light.Color = REACTIVE_GLOW_COLOR * intensity;
+            foreach (Limb.LimbLight limbLight in torso.LimbLights) {
+                LightSource? light = limbLight.LightSource;
+                if (light is null) { continue; }
+                light.Range = REACTIVE_GLOW_RANGE * intensity;
+                light.Color = REACTIVE_GLOW_COLOR * intensity;
+            }
         }
     }
 }

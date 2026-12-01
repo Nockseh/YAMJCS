@@ -1,7 +1,11 @@
-﻿using System.Xml.Linq;
-using Barotrauma.LuaCs.Data;
-using Microsoft.Xna.Framework.Input;
+using System.Globalization;
+using System.Reflection;
+using System.Xml.Linq;
+using Barotrauma;
+using Barotrauma.Plugins;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 
 namespace YAMJCS;
 
@@ -64,133 +68,229 @@ internal static class YAMJConfig {
         internal static KeyOrMouse RaptorVisionKey => GetKey("RaptorVisionKey") ?? DefaultRaptorVisionKey;
         internal static KeyOrMouse QuickChatKey => GetKey("QuickChatKey") ?? DefaultQuickChatKey;
         
-        internal static Color RaptorVisionColor = DefaultRaptorVisionColor;
-        internal static Color OreVisionColor = DefaultOreVisionColor;
+        private static ColorSetting? raptorVisionColorSetting;
+        private static ColorSetting? oreVisionColorSetting;
+
+        internal static Color RaptorVisionColor => raptorVisionColorSetting?.Color ?? DefaultRaptorVisionColor;
+        internal static Color OreVisionColor    => oreVisionColorSetting?.Color    ?? DefaultOreVisionColor;
     #endif
     
 #endregion
     
-    //settings binding 
-    private static readonly Dictionary<string, ISettingBase> boundSettings = new();
+    //settings binding
+    private static ISettingsService? settingsService;
+    private static readonly Dictionary<string, ISetting> boundSettings = new();
+    private static readonly List<SettingGroup> settingGroups = new();
+    
+    //my re-implementation of categories
+    private class SettingGroup {
+        internal string Key = string.Empty;
+        internal readonly List<ISetting> Settings = new();
+    }
 
-    internal static void InitializeConfig(IConfigService configService, IPluginManagementService pluginService) {
-        if (!pluginService.TryGetPackageForPlugin<Plugin>(out ContentPackage thisPackage) || thisPackage is null) {
-            YAMJ.Log("Could not resolve content package 'YAMJCS', config not initialized");
-            return;
-        }
-        //feature toggles
-        Bind(configService, thisPackage, "HungerEnabled");
-        Bind(configService, thisPackage, "SpeechRestrictionsEnabled");
-        Bind(configService, thisPackage, "AppraisalEnabled");
-        Bind(configService, thisPackage, "AnimOverrideEnabled");
-        //performance
-        Bind(configService, thisPackage, "DigestionUpdateInterval");
-        Bind(configService, thisPackage, "CaptainProxUpdateInterval");
+    private static void BeginSettingGroup(string categoryName) {
+        settingGroups.Add(new SettingGroup() {Key = categoryName}); //settings added afterwards via Bind()
+    }
+    
+    internal static void RegisterSettings(ISettingsService service) {
+        boundSettings.Clear();
+        settingGroups.Clear();
+        settingsService = service;
         
-        #region hunger
-        Bind(configService, thisPackage, "HungerRate");
-        Bind(configService, thisPackage, "EatingHungerReduction");
-        
-        Bind(configService, thisPackage, "BasicFoodHungerReduction");
-        Bind(configService, thisPackage, "EngineerFoodHungerReduction");
-        Bind(configService, thisPackage, "ReactiveGainRate");
-        Bind(configService, thisPackage, "MechanicFoodHungerReduction");
-        Bind(configService, thisPackage, "DoctorFoodHungerReduction");
-        
-        Bind(configService, thisPackage, "BasicFoodConditionReduction");
-        Bind(configService, thisPackage, "EngineerFoodConditionReduction");
-        Bind(configService, thisPackage, "MechanicFoodConditionReduction");
-        Bind(configService, thisPackage, "DoctorFoodConditionReduction");
-        #endregion
-        
-        #region talents
-        Bind(configService, thisPackage, "OreVisionRange");
-        Bind(configService, thisPackage, "CanOpenerDamageBonus");
-        Bind(configService, thisPackage, "FamiliarWatersDamageBonus");
-        //heat signature
-        Bind(configService, thisPackage, "RaptorVisionRange");
-        Bind(configService, thisPackage, "RaptorVisionShowDead");
-        //bond with doctor
-        Bind(configService, thisPackage, "DoctorBondBurnResist");
-        Bind(configService, thisPackage, "DoctorBondPoisonResist");
-        Bind(configService, thisPackage, "DoctorBondDebuffResist");
-        Bind(configService, thisPackage, "DoctorBondInfectionDuration");
-        Bind(configService, thisPackage, "DoctorBondInfectionCooldown");
-        Bind(configService, thisPackage, "DoctorBondInfectionHealFraction");
-        //bond with mechanic
-        Bind(configService, thisPackage, "ShrapnelSpitCost");
-        Bind(configService, thisPackage, "ShrapnelLacerations");
-        Bind(configService, thisPackage, "ShrapnelBleeding");
-        //bond with engineer
-        Bind(configService, thisPackage, "ReactiveBurnRate");
-        Bind(configService, thisPackage, "TeslaHarnessShockResist");
-        Bind(configService, thisPackage, "TeslaHarnessRetaliateAbsorb");
-        Bind(configService, thisPackage, "TeslaHarnessRetaliateCost");
-        Bind(configService, thisPackage, "TeslaHarnessRetaliateStun");
-        Bind(configService, thisPackage, "TeslaHarnessRetaliateBurn");
-        Bind(configService, thisPackage, "TeslaHarnessChargeInRate");
-        Bind(configService, thisPackage, "TeslaHarnessChargeOutRate");
-        //bond with security
-        Bind(configService, thisPackage, "ChargedBiteDamageBonus");
-        Bind(configService, thisPackage, "ChargedBiteStun");
-        Bind(configService, thisPackage, "ChargedBiteCooldown");
-        Bind(configService, thisPackage, "ChargedBiteCooldownReward");
-        Bind(configService, thisPackage, "HandlerMarkDuration");
-        Bind(configService, thisPackage, "ClearVisionRange");
-        //bond with captain
-        Bind(configService, thisPackage, "SicCooldown");
-        Bind(configService, thisPackage, "SicDuration");
-        Bind(configService, thisPackage, "CaptainProxBuffResist");
-        Bind(configService, thisPackage, "SicStunResist");
-        Bind(configService, thisPackage, "SicMoveBonus");
-        Bind(configService, thisPackage, "SicAttackBonus");
-        #endregion
-        
-        //combat
-        Bind(configService, thisPackage, "PoisonBiteChance");
-        Bind(configService, thisPackage, "PoisonBiteNeuro");
-        
-        #region sleep
-        Bind(configService, thisPackage, "SleepWindupTime");
-        Bind(configService, thisPackage, "SleepHealSelfDamage");
-        Bind(configService, thisPackage, "SleepHealSelfBurn");
-        Bind(configService, thisPackage, "SleepHealSelfBleeding");
-        Bind(configService, thisPackage, "SleepHealSelfBloodLoss");
-        Bind(configService, thisPackage, "SleepHealOthersDamage");
-        Bind(configService, thisPackage, "SleepHealOthersBurn");
-        Bind(configService, thisPackage, "SleepHealOthersBleeding");
-        Bind(configService, thisPackage, "SleepHealOthersBloodLoss");
-        #endregion
-        
+        // --- Features ---
+        BeginSettingGroup("Features");
+        RegisterBool("HungerEnabled",             true);
+        RegisterBool("SpeechRestrictionsEnabled", true);
+        RegisterBool("AppraisalEnabled",          true);
+        RegisterBool("AnimOverrideEnabled",       true);
+
+        // --- Performance ---
+        BeginSettingGroup("Performance");
+        RegisterFloat("CaptainProxUpdateInterval", 2.0f,    0.25f,     10.0f,    0.25f);
+        RegisterFloat("DigestionUpdateInterval",   2.0f,     0.5f,     30.0f,     0.5f);
+
+        // --- Hunger ---
+        BeginSettingGroup("Hunger");
+        RegisterFloat("HungerRate",                    0.015f,     0.0f,      0.5f,   0.005f);
+        RegisterFloat("EatingHungerReduction",           4.0f,     0.0f,     20.0f,     0.2f);
+        RegisterFloat("BasicFoodHungerReduction",        1.0f,     0.0f,     20.0f,     0.2f);
+        RegisterFloat("EngineerFoodHungerReduction",     0.1f,     0.0f,      5.0f,    0.05f);
+        RegisterFloat("ReactiveGainRate",               0.12f,     0.0f,      2.0f,    0.02f);
+        RegisterFloat("MechanicFoodHungerReduction",     0.1f,    -5.0f,      5.0f,     0.1f);
+        RegisterFloat("DoctorFoodHungerReduction",      -0.1f,    -5.0f,      5.0f,     0.1f);
+        RegisterFloat("BasicFoodConditionReduction",     1.0f,     0.0f,     20.0f,     0.2f);
+        RegisterFloat("EngineerFoodConditionReduction", 0.01f,     0.0f,      1.0f,    0.01f);
+        RegisterFloat("MechanicFoodConditionReduction",  0.2f,     0.0f,     10.0f,     0.1f);
+        RegisterFloat("DoctorFoodConditionReduction",  -0.01f,    -0.5f,      0.5f,    0.01f);
+
+        // --- Talents ---
+        BeginSettingGroup("Talents");
+        RegisterFloat("RaptorVisionRange",                1500.0f,     0.0f,   8000.0f,     125f);
+        RegisterBool("RaptorVisionShowDead",            true);
+        RegisterFloat("OreVisionRange",                   5000.0f,  2000.0f,  20000.0f,     200f);
+        RegisterFloat("CanOpenerDamageBonus",               3.00f,     0.0f,    10.00f,    0.25f, AsPercentString);
+        RegisterFloat("FamiliarWatersDamageBonus",          0.25f,     0.0f,     5.00f,    0.05f, AsPercentString);
+        RegisterFloat("DoctorBondBurnResist",               0.10f,    0.00f,     1.00f,    0.01f, AsPercentString);
+        RegisterFloat("DoctorBondPoisonResist",             0.10f,    0.00f,     1.00f,    0.01f, AsPercentString);
+        RegisterFloat("DoctorBondDebuffResist",             0.25f,    0.00f,     1.00f,    0.01f, AsPercentString);
+        RegisterFloat("DoctorBondInfectionDuration",          45f,       5f,      180f,       1f, AsIntegerString);
+        RegisterFloat("DoctorBondInfectionCooldown",         120f,       0f,      600f,       5f, AsIntegerString);
+        RegisterFloat("DoctorBondInfectionHealFraction",    0.50f,    0.00f,     1.00f,    0.01f, AsPercentString);
+        RegisterFloat("ShrapnelSpitCost",                     30f,       0f,      100f,       1f);
+        RegisterFloat("ShrapnelLacerations",                  12f,       0f,      100f,       1f);
+        RegisterFloat("ShrapnelBleeding",                      5f,       0f,      100f,       1f);
+        RegisterFloat("ReactiveBurnRate",                    1.0f,     0.0f,    100.0f,       1f);
+        RegisterFloat("TeslaHarnessShockResist",             0.8f,     0.0f,      1.0f,    0.01f, AsPercentString);
+        RegisterFloat("TeslaHarnessChargeInRate",              1f,       0f,      100f,       1f);
+        RegisterFloat("TeslaHarnessChargeOutRate",          -1.0f,    -100f,        0f,       1f);
+        RegisterFloat("TeslaHarnessRetaliateAbsorb",        0.15f,    0.00f,     1.00f,    0.01f, AsPercentString);
+        RegisterFloat("TeslaHarnessRetaliateBurn",            15f,       0f,      100f,       1f);
+        RegisterFloat("TeslaHarnessRetaliateCost",            20f,       0f,      100f,       1f);
+        RegisterFloat("TeslaHarnessRetaliateStun",           0.5f,     0.0f,     10.0f,     0.1f);
+        RegisterFloat("ChargedBiteDamageBonus",             0.50f,    0.00f,    10.00f,     0.1f, AsPercentString);
+        RegisterFloat("ChargedBiteStun",                       6f,       0f,       30f,     0.5f);
+        RegisterFloat("ChargedBiteCooldown",                  60f,       5f,      120f,       1f, AsIntegerString);
+        RegisterFloat("ChargedBiteCooldownReward",             6f,       0f,      120f,       1f);
+        RegisterFloat("HandlerMarkDuration",                  15f,       1f,       60f,       1f, AsIntegerString);
+        RegisterFloat("ClearVisionRange",                   2000f,       0f,    20000f,     250f);
+        RegisterFloat("CaptainProxBuffResist",               0.3f,     0.0f,      1.0f,    0.05f, AsPercentString);
+        RegisterFloat("SicDuration",                          30f,       1f,      120f,       1f, AsIntegerString);
+        RegisterFloat("SicCooldown",                         180f,       0f,      600f,       5f, AsIntegerString);
+        RegisterFloat("SicMoveBonus",                       0.10f,     0.0f,      1.0f,    0.05f, AsPercentString);
+        RegisterFloat("SicAttackBonus",                     0.25f,     0.0f,      2.0f,    0.05f, AsPercentString);
+        RegisterFloat("SicStunResist",                       0.5f,     0.0f,      1.0f,    0.05f, AsPercentString);
+
+        // --- Combat ---
+        BeginSettingGroup("Combat");
+        RegisterFloat("PoisonBiteChance",                   0.40f,    0.00f,     1.00f,    0.01f, AsPercentString);
+        RegisterFloat("PoisonBiteNeuro",                       5f,       0f,      100f,       1f);
+
+        // --- Sleep ---
+        BeginSettingGroup("Sleep");
+        RegisterFloat("SleepWindupTime",                     5.0f,     0.0f,     30.0f,     0.5f);
+        RegisterFloat("SleepHealSelfDamage",                0.16f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealSelfBurn",                  0.10f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealSelfBleeding",              0.06f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealSelfBloodLoss",             0.10f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealOthersDamage",              0.08f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealOthersBurn",                0.05f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealOthersBleeding",            0.03f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepHealOthersBloodLoss",           0.05f,    0.00f,     1.00f,    0.01f);
+
+        // --- Client-only ---
         #if CLIENT
-        Bind(configService, thisPackage, "RaptorVisionKey");
-        Bind(configService, thisPackage, "QuickChatKey");
-        Bind(configService, thisPackage, "RaptorVisionColor");
-        Bind(configService, thisPackage, "OreVisionColor");
-        RefreshColors();
+            BeginSettingGroup("Client");
+            raptorVisionColorSetting = RegisterColor("RaptorVisionColor", DefaultRaptorVisionColor);
+            oreVisionColorSetting    = RegisterColor("OreVisionColor",    DefaultOreVisionColor);
+            RegisterKeybind ("RaptorVisionKey",   Keys.V);
+            RegisterKeybind ("QuickChatKey",      Keys.B);
+            
+            //override settings ui
+            service.OverrideUI = BuildSettingsUI;
         #endif
 
-        YAMJ.Log($"Bound {boundSettings.Count} config settings: {string.Join(", ", boundSettings.Keys)}");
-    }
+        service.Load();
 
-    private static void Bind(IConfigService configService, ContentPackage package, string name) {
-        if (configService.TryGetConfig(package, name, out ISettingBase setting) && setting is not null) {
-            setting.OnValueChanged += OnConfigValueChanged;
-            boundSettings[name] = setting;
-        } else {
-            YAMJ.Log($"Config '{name}' not found, using default");
+        YAMJ.Log($"Registered {boundSettings.Count} config settings.");
+    }
+    
+    #if CLIENT
+    private static void BuildSettingsUI(GUIFrame content) {
+        foreach (SettingGroup group in settingGroups) {
+            bool anyVisible = false;
+            foreach (ISetting setting in group.Settings) {
+                if (setting.ShowInUI) { anyVisible = true; break; }
+            }
+            if (!anyVisible) { continue; }
+
+            _ = new GUITextBlock(
+                new RectTransform(new Vector2(1f, 0.08f), content.RectTransform),
+                (RichString)SettingGroupHeader(group.Key),
+                textColor: GUIStyle.TextColorNormal,
+                font: GUIStyle.LargeFont,
+                textAlignment: Alignment.BottomLeft,
+                style: "GUIButton",
+                color: GUIStyle.TextColorDim);
+
+            foreach (ISetting setting in group.Settings) {
+                if (setting.ShowInUI) { setting.AddUI(content); }
+            }
         }
     }
+    #endif
 
-    private static void OnConfigValueChanged(ISettingBase setting) { //todo don't refresh everything every time
-        YAMJ.Log($"Config '{setting.InternalName}' changed to {setting.GetStringValue()}");
+    private static LocalizedString Label(string name) =>
+        TextManager.Get($"YAMJCS.{name}.DisplayName").Fallback(name);
+
+    private static LocalizedString Tooltip(string name) =>
+        TextManager.Get($"YAMJCS.{name}.Tooltip").Fallback(string.Empty);
+        
+    private static LocalizedString SettingGroupHeader(string key) =>
+        TextManager.Get($"YAMJCS.SettingGroup.{key}").Fallback(key);
+
+    private static string AsPercentString(float value) => Math.Round(value * 100f) + "%";
+    private static string AsIntegerString(float value) => Math.Round(value).ToString(); //just in case floats get any funny ideas
+    
+    private static bool IsAllowedToSet(ISetting setting, Barotrauma.Networking.Client? client) {
+        return client is null || client.Permissions.HasFlag(Barotrauma.Networking.ClientPermissions.ManageSettings);
+    }
+
+    private static void Bind(string name, ISetting setting) {
+        settingsService?.RegisterSetting(setting);
+        boundSettings[name] = setting;
+        settingGroups[^1].Settings.Add(setting); //add to most recently declared category
+    }
+
+    private static void RegisterFloat(string name, float defaultValue, float min, float max, float step, Func<float, string>? labelFunc = null) {
+        FloatSetting setting = new(name.ToIdentifier(), defaultValue, Label(name)) {
+            ToolTip = Tooltip(name),
+            ShowInUI = true,
+            UseSlider = true,
+            StepValue = step,
+            Range = new Vector2(min, max),
+            SyncMode = SettingSyncMode.ServerAuthority,
+            IsAllowedToSet = IsAllowedToSet
+        };
+        if (labelFunc is not null) { setting.LabelFunc = labelFunc; }
+        Bind(name, setting);
+    }
+
+    private static void RegisterBool(string name, bool defaultValue) {
+        BooleanSetting setting = new(name.ToIdentifier(), defaultValue, Label(name)) {
+            ToolTip = Tooltip(name),
+            ShowInUI = true,
+            SyncMode = SettingSyncMode.ServerAuthority,
+            IsAllowedToSet = IsAllowedToSet
+        };
+        Bind(name, setting);
+    }
+
+    #if CLIENT
+    private static ColorSetting RegisterColor(string name, Color defaultValue) {
+        ColorSetting setting = new(name.ToIdentifier(), defaultValue, Label(name)) {
+            ToolTip = Tooltip(name),
+            ShowInUI = true,
+            SyncMode = SettingSyncMode.NoSync
+        };
+        Bind(name, setting);
+        return setting;
+    }
+
+    private static void RegisterKeybind(string name, KeyOrMouse defaultValue) {
+        KeybindSetting setting = new(name.ToIdentifier(), defaultValue, Label(name)) {
+            ToolTip = Tooltip(name),
+            ShowInUI = true,
+            SyncMode = SettingSyncMode.NoSync
+        };
+        Bind(name, setting);
+    }
+    #endif
+
+    internal static void ReapplyAllXml() { //todo don't refresh everything every time
         ApplyConfigToTalentXml();
         RebuildTalentDescriptions();
         ApplyConfigToAfflictionXml();
         ApplyConfigToItemXml();
-        #if CLIENT
-            RefreshColors();
-        #endif
     }
     
     internal static void RebuildTalentDescriptions() {
@@ -224,18 +324,9 @@ internal static class YAMJConfig {
     
     
     internal static void DisposeConfig() {
-        foreach (ISettingBase setting in boundSettings.Values) {
-            setting.OnValueChanged -= OnConfigValueChanged;
-        }
         boundSettings.Clear();
     }
 
-    #if CLIENT
-    internal static void RefreshColors() {
-        RaptorVisionColor = GetColor("RaptorVisionColor") ?? DefaultRaptorVisionColor;
-        OreVisionColor = GetColor("OreVisionColor") ?? DefaultOreVisionColor;   
-    }
-    #endif
     
     private static void SetAfflictionField(AfflictionPrefab affliction, string attributeName, float value) {
         FieldInfo? field = typeof(AfflictionPrefab).GetField(attributeName, BindingFlags.Public | BindingFlags.Instance| BindingFlags.IgnoreCase);
@@ -348,7 +439,6 @@ internal static class YAMJConfig {
 
     // converts <yamjConfig.configName.format> into a string representing the number value 
     private static string ResolveConfigToken(string value) {
-        if (value is null) { return string.Empty; }
         if (!value.StartsWith(ConfigTokenPrefix, StringComparison.OrdinalIgnoreCase)) { return string.Empty; }
 
         string noPrefix = value.Substring(ConfigTokenPrefix.Length);
@@ -361,7 +451,7 @@ internal static class YAMJConfig {
             format = noPrefix.Substring(separatorIndex + 1);
         }
 
-        if (!boundSettings.TryGetValue(configName, out ISettingBase? setting)) {
+        if (!boundSettings.TryGetValue(configName, out ISetting? setting)) {
             YAMJ.Log($"Description token '{value}' has no bound setting, using text default");
             return string.Empty;
         }
@@ -369,25 +459,16 @@ internal static class YAMJConfig {
         return FormatSetting(setting, format);
     }
 
-    private static string FormatSetting(ISettingBase setting, string format) {
-        ISettingBase<float>? floatSetting = setting as ISettingBase<float>;
-        if (floatSetting is not null) { return FormatValue(floatSetting.Value, format); }
-
-        ISettingBase<int>? intSetting = setting as ISettingBase<int>;
-        if (intSetting is not null) { return FormatValue(intSetting.Value, format); }
-
-        ISettingBase<bool>? boolSetting = setting as ISettingBase<bool>;
-        if (boolSetting is not null) {
-            if (boolSetting.Value) {
-                return TextManager.Get("yes").Value;
-            } else {
-                return TextManager.Get("no").Value;
-            }
+    private static string FormatSetting(ISetting setting, string format) {
+        if (setting is BaseSetting<float> floatSetting) { return FormatValue(floatSetting.Value, format); }
+        if (setting is BaseSetting<int> intSetting) { return FormatValue(intSetting.Value, format); }
+        if (setting is BaseSetting<bool> boolSetting) {
+            return TextManager.Get(boolSetting.Value ? "yes" : "no").Value;
         }
-
-        return setting.GetStringValue();
+        if (setting is BaseSetting<string> stringSetting) { return stringSetting.Value; }
+        return string.Empty;
     }
-    
+
     private static string FormatValue(float value, string format) {
         if (format == "percent") { return Math.Round(value * 100f).ToString(); }
         if (format == "percentInverse") { return Math.Round(100f - value * 100f).ToString(); }
@@ -396,46 +477,24 @@ internal static class YAMJConfig {
     }
     
     
-// Setting Getters 
-    private static float? GetFloat(string name) {
-        if (!boundSettings.TryGetValue(name, out ISettingBase? setting)) { return null; }
-        ISettingBase<float>? typed = setting as ISettingBase<float>;
-        if (typed is null) { return null; }
-        return typed.Value;
+// Setting Getters
+    private static T? GetStruct<T>(string name) where T : struct, IEquatable<T> {
+        if (!boundSettings.TryGetValue(name, out ISetting? setting)) { return null; }
+        if (setting is BaseSetting<T> typed) { return typed.Value; }
+        return null;
     }
 
-    private static int? GetInt(string name) {
-        if (!boundSettings.TryGetValue(name, out ISettingBase? setting)) { return null; }
-        ISettingBase<int>? typed = setting as ISettingBase<int>;
-        if (typed is null) { return null; }
-        return typed.Value;
-    }
+    private static float? GetFloat(string name) => GetStruct<float>(name);
+    private static int? GetInt(string name) => GetStruct<int>(name);
+    private static bool? GetBool(string name) => GetStruct<bool>(name);
 
-    private static bool? GetBool(string name) {
-        if (!boundSettings.TryGetValue(name, out ISettingBase? setting)) { return null; }
-        ISettingBase<bool>? typed = setting as ISettingBase<bool>;
-        if (typed is null) { return null; }
-        return typed.Value;
+    private static string? GetString(string name) {
+        if (!boundSettings.TryGetValue(name, out ISetting? setting)) { return null; }
+        if (setting is BaseSetting<string> typed) { return typed.Value; }
+        return null;
     }
     
-    private static Color? GetColor(string name) {
-        if (!boundSettings.TryGetValue(name, out ISettingBase? setting)) { return null; }
-        ISettingBase<string>? typed = setting as ISettingBase<string>;
-        if (typed is null) { return null; }
-        
-        string value = typed.Value.Trim();
-        if (value.Length is not (7 or 9) || value[0] != '#') { return null; }
-        if (!uint.TryParse(value.AsSpan(1), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out _)) { return null; }
-        
-        return XMLExtensions.ParseColor(value, errorMessages: false);
-    }
-
-#if CLIENT
-    private static KeyOrMouse? GetKey(string name) {
-        if (!boundSettings.TryGetValue(name, out ISettingBase? setting)) { return null; }
-        ISettingControl? typed = setting as ISettingControl;
-        if (typed is null) { return null; }
-        return typed.Value;
-    }
-#endif
+    #if CLIENT
+        private static KeyOrMouse? GetKey(string name) => KeybindSetting.Deserialize(GetString(name));
+    #endif
 }

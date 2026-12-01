@@ -3,7 +3,7 @@
 namespace YAMJCS;
 
 internal class RaptorHeadset {
-    private const string ItemIdentifier = "raptorHeadset";
+    private static readonly Identifier ItemIdentifier = "raptorHeadset".ToIdentifier();
     
     private const int Radius = 210;
     private static readonly Point ButtonSize = new Point(170, 40);

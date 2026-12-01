@@ -1,4 +1,3 @@
-﻿using Barotrauma.LuaCs.Data;
 using HarmonyLib;
 using Microsoft.Xna.Framework.Input;
 
@@ -15,22 +14,32 @@ internal static partial class YAMJ
     internal static readonly Identifier RaptorBabySpecies = "RaptorBaby".ToIdentifier();
     internal static readonly Identifier RaptorBabyItemId = "raptorBabyItem".ToIdentifier();
     internal static readonly Identifier RaptorOnlyTag = "yamjraptoronly".ToIdentifier();
-    internal static readonly Identifier[] BasicFood = new Identifier[] {"food", "monsterfood", "plant"};
-    internal static readonly Identifier[] MechanicFood = new Identifier[] {"ore","scrap"};
-    internal static readonly Identifier[] EngineerFood = new Identifier[] {"reactorfuel","fulgurium","thorium","uranium","uraniumore","brockite","thorianite"};
-    internal static readonly Identifier[] DoctorFood = new Identifier[] {"unidentifiedgeneticmaterial", "geneticmaterial"};
-    internal static readonly Identifier[] ShrapnelAmmo = new Identifier[] {"munition_core","munition_tip"};
+    internal static readonly Identifier[] BasicFood = [ Id("food"), Id("monsterfood"), Id("plant") ];
+    internal static readonly Identifier[] MechanicFood = [ Id("ore"),Id("scrap") ];
+    internal static readonly Identifier[] EngineerFood = [ Id("reactorfuel"),Id("fulgurium"),Id("thorium"),Id("uranium"),Id("uraniumore"),Id("brockite"),Id("thorianite") ];
+    internal static readonly Identifier[] DoctorFood = [ Id("unidentifiedgeneticmaterial"), Id("geneticmaterial") ];
+    internal static readonly Identifier[] ShrapnelAmmo = [ Id("munition_core"),Id("munition_tip") ];
     // vars
     
     internal static ItemPrefab? RaptorBabyItemPrefab;
     internal static CharacterPrefab? PlayerRaptorPrefab;
     
-    internal static ILoggerService? LoggerService { get; set; }
+    // IDebugConsole now prefixes messages with [ContentPackage][Plugin].
     internal static void Log(string message) {
-        LoggerService?.Log($"[YAMJCS] {message}");
+        Plugin.DebugConsole.NewMessage(message);
+    }
+    internal static void LogWarning(string message) {
+        Plugin.DebugConsole.AddWarning(message);
+    }
+    internal static void LogError(string message, Exception? exception = null) {
+        Plugin.DebugConsole.ThrowError(message, exception);
     }
 
     // Helper Functions //
+    internal static Identifier Id(string str) {
+        return str.ToIdentifier();
+    }
+    
     internal static CharacterPrefab? FindPlayerRaptorPrefab() {
         if (PlayerRaptorPrefab is null) {
             PlayerRaptorPrefab = CharacterPrefab.FindBySpeciesName(PlayerRaptorSpecies.ToIdentifier());
@@ -90,37 +99,32 @@ internal static partial class YAMJ
     //Shared
     internal static void SharedDispose() {
         YAMJConfig.DisposeConfig();
-        LoggerService = null;
     }
 
-    internal static void SharedOnLoadCompleted(IConfigService configService, IPluginManagementService pluginService, INetworkingService networkingService) {
-        YAMJConfig.InitializeConfig(configService, pluginService);
-        YAMJConfig.ApplyConfigToTalentXml();
-        YAMJConfig.RebuildTalentDescriptions();
-        YAMJConfig.ApplyConfigToAfflictionXml();
-        YAMJConfig.ApplyConfigToItemXml();
-        RaptorSitPose.Initialize(networkingService);
+    internal static void SharedOnLoadCompleted() {
+        // First bake, now that the prefabs the config writes into exist.
+        YAMJConfig.ReapplyAllXml();
     }
 }
 
 internal static class AfflictionIds {
-    internal static readonly Identifier Hunger = "yamjHunger";
-    internal static readonly Identifier Satiated = "yamjSatiated";
-    internal static readonly Identifier Eating = "yamjEating";
-    internal static readonly Identifier OreInGut = "yamjOreInGut";
-    internal static readonly Identifier MetalInGut = "yamjMetalInGut";
-    internal static readonly Identifier Reactive = "yamjReactive";
-    internal static readonly Identifier Infection = "yamjZombieInfection";
-    internal static readonly Identifier InfectionCooldown = "yamjZombieInfectionCooldown";
-    internal static readonly Identifier SicBuff = "yamjSicBuff";
-    internal static readonly Identifier SicCooldown = "yamjSicCooldown";
-    internal static readonly Identifier SicAwayBuff = "yamjSicAwayBuff";
-    internal static readonly Identifier CaptainProxBuff = "yamjCaptainProxBuff";
-    internal static readonly Identifier Marked = "yamjMarked";
-    internal static readonly Identifier ClearVision = "yamjClearVision";
-    internal static readonly Identifier VouchBuff = "yamjVouchBuff";
-    internal static readonly Identifier HarnessDischarge = "yamjHarnessDischarge";
-    internal static readonly Identifier Neurotoxin = "yamjNeurotoxin";
+    internal static readonly Identifier Hunger = "yamjHunger".ToIdentifier();
+    internal static readonly Identifier Satiated = "yamjSatiated".ToIdentifier();
+    internal static readonly Identifier Eating = "yamjEating".ToIdentifier();
+    internal static readonly Identifier OreInGut = "yamjOreInGut".ToIdentifier();
+    internal static readonly Identifier MetalInGut = "yamjMetalInGut".ToIdentifier();
+    internal static readonly Identifier Reactive = "yamjReactive".ToIdentifier();
+    internal static readonly Identifier Infection = "yamjZombieInfection".ToIdentifier();
+    internal static readonly Identifier InfectionCooldown = "yamjZombieInfectionCooldown".ToIdentifier();
+    internal static readonly Identifier SicBuff = "yamjSicBuff".ToIdentifier();
+    internal static readonly Identifier SicCooldown = "yamjSicCooldown".ToIdentifier();
+    internal static readonly Identifier SicAwayBuff = "yamjSicAwayBuff".ToIdentifier();
+    internal static readonly Identifier CaptainProxBuff = "yamjCaptainProxBuff".ToIdentifier();
+    internal static readonly Identifier Marked = "yamjMarked".ToIdentifier();
+    internal static readonly Identifier ClearVision = "yamjClearVision".ToIdentifier();
+    internal static readonly Identifier VouchBuff = "yamjVouchBuff".ToIdentifier();
+    internal static readonly Identifier HarnessDischarge = "yamjHarnessDischarge".ToIdentifier();
+    internal static readonly Identifier Neurotoxin = "yamjNeurotoxin".ToIdentifier();
 }
 
 internal static class AfflictionPrefabs {
@@ -132,48 +136,48 @@ internal static class AfflictionPrefabs {
         return prefab;
     }
     
-    private static AfflictionPrefab? hunger = null;
+    private static AfflictionPrefab? hunger;
     internal static AfflictionPrefab Hunger => hunger ??= FindAfflictionPrefab(AfflictionIds.Hunger);
     
-    private static AfflictionPrefab? satiated = null;
+    private static AfflictionPrefab? satiated;
     internal static AfflictionPrefab Satiated => satiated ??= FindAfflictionPrefab(AfflictionIds.Satiated);
     
-    private static AfflictionPrefab? eating = null;
+    private static AfflictionPrefab? eating;
     internal static AfflictionPrefab Eating => eating ??= FindAfflictionPrefab(AfflictionIds.Eating);
     
-    private static AfflictionPrefab? oreInGut = null;
+    private static AfflictionPrefab? oreInGut;
     internal static AfflictionPrefab OreInGut => oreInGut ??= FindAfflictionPrefab(AfflictionIds.OreInGut);
     
-    private static AfflictionPrefab? metalInGut = null;
+    private static AfflictionPrefab? metalInGut;
     internal static AfflictionPrefab MetalInGut => metalInGut ??= FindAfflictionPrefab(AfflictionIds.MetalInGut);
 
-    private static AfflictionPrefab? reactive = null;
+    private static AfflictionPrefab? reactive;
     internal static AfflictionPrefab Reactive => reactive ??= FindAfflictionPrefab(AfflictionIds.Reactive);
     
-    private static AfflictionPrefab? infection = null;
+    private static AfflictionPrefab? infection;
     internal static AfflictionPrefab Infection => infection ??= FindAfflictionPrefab(AfflictionIds.Infection);
 
-    private static AfflictionPrefab? infectionCooldown = null;
+    private static AfflictionPrefab? infectionCooldown;
     internal static AfflictionPrefab InfectionCooldown => infectionCooldown ??= FindAfflictionPrefab(AfflictionIds.InfectionCooldown);
 
-    private static AfflictionPrefab? sicBuff = null;
+    private static AfflictionPrefab? sicBuff;
     internal static AfflictionPrefab SicBuff => sicBuff ??= FindAfflictionPrefab(AfflictionIds.SicBuff);
 
-    private static AfflictionPrefab? sicCooldown = null;
+    private static AfflictionPrefab? sicCooldown;
     internal static AfflictionPrefab SicCooldown => sicCooldown ??= FindAfflictionPrefab(AfflictionIds.SicCooldown);
 
-    private static AfflictionPrefab? sicAwayBuff = null;
+    private static AfflictionPrefab? sicAwayBuff;
     internal static AfflictionPrefab SicAwayBuff => sicAwayBuff ??= FindAfflictionPrefab(AfflictionIds.SicAwayBuff);
 
-    private static AfflictionPrefab? captainProxBuff = null;
+    private static AfflictionPrefab? captainProxBuff;
     internal static AfflictionPrefab CaptainProxBuff => captainProxBuff ??= FindAfflictionPrefab(AfflictionIds.CaptainProxBuff);
 
-    private static AfflictionPrefab? marked = null;
+    private static AfflictionPrefab? marked;
     internal static AfflictionPrefab Marked => marked ??= FindAfflictionPrefab(AfflictionIds.Marked);
 
-    private static AfflictionPrefab? harnessDischarge = null;
+    private static AfflictionPrefab? harnessDischarge;
     internal static AfflictionPrefab HarnessDischarge => harnessDischarge ??= FindAfflictionPrefab(AfflictionIds.HarnessDischarge);
 
-    private static AfflictionPrefab? neurotoxin = null;
+    private static AfflictionPrefab? neurotoxin;
     internal static AfflictionPrefab Neurotoxin => neurotoxin ??= FindAfflictionPrefab(AfflictionIds.Neurotoxin);
 }

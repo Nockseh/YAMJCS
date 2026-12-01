@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+    <!-- Mudraptor Eggs -->
+  <Item name="" identifier="yamjSmallMudraptorEgg" nameIdentifier="mudraptoregg" tags="smallitem,ignorebyai" health="40" damagedByExplosions="true" damagedByProjectiles="true" damagedByMeleeWeapons="true" damagedByRepairTools="true" category="Misc" scale="0.5" impactSoundTag="impact_soft">
+    <Upgrade gameVersion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="toxcontainer" notCampaign="true" />
+    <PreferredContainer secondary="locker" notCampaign="true" />
+    <Sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.18" sourceRect="164,3,42,49" origin="0.5,0.5" />
+    <Fabricate suitableFabricators="medicalfabricator" requiredTime="0.5" requiresRecipe="true" hideIfNoRecipe="true">
+      <RequiredItem identifier="smallmudraptoregg" />
+    </Fabricate>
+    <Fabricate suitableFabricators="medicalfabricator" requiredTime="0.5" requiresRecipe="true" hideIfNoRecipe="true">
+      <RequiredItem tag="petegg" amount="1" header="fabricationheader.petEgg" />
+      <RequiredItem identifier="geneticmaterialmudraptor" minCondition="0.25" maxCondition="1.0" useCondition="false" description="fabricationdescription.mudraptorDna" />
+    </Fabricate>
+    <Deconstruct time="0.5">
+      <Item identifier="alienblood" />
+    </Deconstruct>
+    <Body width="40" height="45" friction="1.0" restitution="0.01" angularDamping="0.8" />
+    <Holdable slots="RightHand,LeftHand,Any" holdPos="0,-70" handle1="0,10" handle2="0,-10">
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="whitegoosplash" particleAmount="20" velocityMin="0" velocityMax="300" angleMin="0" angleMax="360" scaleMin="0.5" scaleMax="1.0" emitInterval="0" particlesPerSecond="0" highQualityCollisionDetection="False" copyEntityAngle="False" />
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="100" velocityMin="100" velocityMax="2000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+        <Sound file="Content/Sounds/Damage/Gore6.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="8" velocityMin="100" velocityMax="1000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnFire" target="This" condition="-5.0" />
+    </Holdable>
+    <ItemContainer capacity="1" maxStackSize="1" hideItems="true" showContainedStateIndicator="false">
+      <Containable items="antibloodloss1">
+        <!-- increase scale -->
+        <StatusEffect type="OnContaining" target="This" scale="0.005" />
+        <StatusEffect type="OnContaining" target="Contained" condition="-1" />
+        <!-- remove and spawn a medium egg when scale is greater than or equal to 0.95 -->
+        <StatusEffect type="OnContaining" target="This">
+          <Sound file="Content/Sounds/Damage/Gore6.ogg" range="500" />
+          <particleemitter particle="brownchunks" particleAmount="10" emitInterval="1000" velocityMin="0" velocityMax="100" angleMin="0" angleMax="360" scaleMin="0.1" scaleMax="0.3" />
+          <Conditional scale="gte 0.95" />
+          <SpawnItem identifier="yamjMediumMudraptorEgg" spawnPosition="This" />
+          <Remove />
+        </StatusEffect>
+      </Containable>
+    </ItemContainer>
+  </Item>
+  <Item name="" identifier="yamjMediumMudraptorEgg" nameIdentifier="mudraptoregg" hideInMenus="true" health="50" damagedByExplosions="true" damagedByProjectiles="true" damagedByMeleeWeapons="true" damagedByRepairTools="true" category="Misc" scale="0.5" impactSoundTag="impact_soft">
+    <Upgrade gameVersion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.18" sourceRect="235,156,67,82" origin="0.5,0.5" />
+    <Deconstruct time="10">
+      <Item identifier="alienblood" />
+      <Item identifier="adrenalinegland" />
+    </Deconstruct>
+    <!-- rectangular body to prevent the egg from rolling -->
+    <Body width="65" height="75" friction="1.0" restitution="0.01" angularDamping="1.0" />
+    <ItemContainer capacity="1" maxStackSize="1" hideItems="true" showContainedStateIndicator="false" canBeSelected="true">
+      <GuiFrame relativeSize="0.15,0.2" anchor="Center" style="ItemUI" />
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="whitegoosplash" particleAmount="20" velocityMin="0" velocityMax="300" angleMin="0" angleMax="360" scaleMin="0.5" scaleMax="1.0" emitInterval="0" particlesPerSecond="0" highQualityCollisionDetection="False" copyEntityAngle="False" />
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="100" velocityMin="100" velocityMax="2000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+        <Sound file="Content/Sounds/Damage/Gore6.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="8" velocityMin="100" velocityMax="1000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnFire" target="This" condition="-5.0" />
+      <Containable items="antibloodloss1">
+        <!-- increase scale -->
+        <StatusEffect type="OnContaining" target="This" scale="0.005" />
+        <StatusEffect type="OnContaining" target="Contained" condition="-1" />
+        <StatusEffect type="OnContaining" target="This">
+          <Sound file="Content/Sounds/Damage/Gore6.ogg" range="500" />
+          <particleemitter particle="brownchunks" particleAmount="10" emitInterval="1000" velocityMin="0" velocityMax="500" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+          <Conditional scale="gte 0.75" />
+          <SpawnItem identifier="yamjLargeMudraptorEgg" spawnPosition="This" />
+          <Remove />
+        </StatusEffect>
+      </Containable>
+    </ItemContainer>
+  </Item>
+  <Item name="" identifier="yamjLargeMudraptorEgg" nameIdentifier="mudraptoregg" hideInMenus="true" health="100" damagedByExplosions="true" damagedByProjectiles="true" damagedByMeleeWeapons="true" damagedByRepairTools="true" category="Misc" scale="0.5" impactSoundTag="impact_soft">
+    <Upgrade gameVersion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.18" sourceRect="80,105,124,147" origin="0.5,0.5" />
+    <Deconstruct time="10">
+      <Item identifier="alienblood" />
+      <Item identifier="alienblood" />
+      <Item identifier="adrenalinegland" />
+      <Item identifier="mudraptorshell" />
+    </Deconstruct>
+    <!-- rectangular body to prevent the egg from rolling -->
+    <Body width="120" height="120" friction="1.0" restitution="0.01" angularDamping="1.0" />
+    <ItemContainer capacity="1" maxStackSize="1" hideItems="true" showContainedStateIndicator="false" canBeSelected="true">
+      <GuiFrame relativeSize="0.15,0.2" anchor="Center" style="ItemUI" />
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="100" velocityMin="100" velocityMax="2000" angleMin="0" angleMax="360" scaleMin="0.4" scaleMax="0.6" />
+        <particleemitter particle="whitegoosplash" particleAmount="20" velocityMin="0" velocityMax="300" angleMin="0" angleMax="360" scaleMin="0.5" scaleMax="1.0" emitInterval="0" particlesPerSecond="0" highQualityCollisionDetection="False" copyEntityAngle="False" />
+        <Sound file="Content/Sounds/Damage/Gore7.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="8" velocityMin="100" velocityMax="1000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnFire" target="This" condition="-5.0" />
+      <!-- spawn a mudraptor and remove the item if scale is above 0.95 -->
+      <StatusEffect type="Always" target="This" condition="0" setValue="true">
+        <Conditional scale="gte 0.95" />
+        <SpawnCharacter speciesName="RaptorBaby" />
+        <Remove />
+      </StatusEffect>
+      <Containable items="antibloodloss1">
+        <!-- increase scale -->
+        <StatusEffect type="OnContaining" target="This" scale="0.005" />
+        <StatusEffect type="OnContaining" target="Contained" condition="-1" />
+      </Containable>
+    </ItemContainer>
+    <LightComponent range="5" lightColor="127,196,196,61" powerConsumption="0" isOn="true" castShadows="false" allowInGameEditing="false" pulseFrequency="1" pulseAmount="0.30">
+      <sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.025" sourceRect="300,291,98,113" origin="0.5,0.6" alpha="1.0" />
+    </LightComponent>
+    <LightComponent range="40" lightColor="255,199,0,58" powerConsumption="0" isOn="true" castShadows="false" allowInGameEditing="false">
+      <sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.025" sourceRect="410,301,88,95" origin="0.5,0.6" alpha="1.0" />
+    </LightComponent>
+  </Item>
+  <!-- Veteran Mudraptor Egg -->
+  <Item name="" identifier="yamjSmallMudraptorEgg2" nameIdentifier="mudraptoregg" tags="smallitem,ignorebyai" health="40" damagedByExplosions="true" damagedByProjectiles="true" damagedByMeleeWeapons="true" damagedByRepairTools="true" category="Misc" scale="0.5" impactSoundTag="impact_soft">
+    <Upgrade gameVersion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="toxcontainer" notCampaign="true" />
+    <PreferredContainer secondary="locker" notCampaign="true" />
+    <Sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.18" sourceRect="164,3,42,49" origin="0.5,0.5" />
+    <!--
+	<Fabricate suitablefabricators="medicalfabricator" requiredtime="0.5" requiresrecipe="true" HideIfNoRecipe="true">
+      <RequiredItem identifier="smallmudraptoregg" />
+    </Fabricate>
+	-->
+    <Deconstruct time="0.5">
+      <Item identifier="smallmudraptoregg" />
+    </Deconstruct>
+    <Body width="40" height="45" friction="1.0" restitution="0.01" angularDamping="0.8" />
+    <Holdable slots="RightHand,LeftHand,Any" holdPos="0,-70" handle1="0,10" handle2="0,-10">
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="whitegoosplash" particleAmount="20" velocityMin="0" velocityMax="300" angleMin="0" angleMax="360" scaleMin="0.5" scaleMax="1.0" emitInterval="0" particlesPerSecond="0" highQualityCollisionDetection="False" copyEntityAngle="False" />
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="100" velocityMin="100" velocityMax="2000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+        <Sound file="Content/Sounds/Damage/Gore6.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="8" velocityMin="100" velocityMax="1000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnFire" target="This" condition="-5.0" />
+    </Holdable>
+    <ItemContainer capacity="1" maxStackSize="1" hideItems="true" showContainedStateIndicator="false">
+      <Containable items="antibloodloss1">
+        <!-- increase scale -->
+        <StatusEffect type="OnContaining" target="This" scale="0.005" />
+        <StatusEffect type="OnContaining" target="Contained" condition="-1" />
+        <!-- remove and spawn a medium egg when scale is greater than or equal to 0.95 -->
+        <StatusEffect type="OnContaining" target="This">
+          <Sound file="Content/Sounds/Damage/Gore6.ogg" range="500" />
+          <particleemitter particle="brownchunks" particleAmount="10" emitInterval="1000" velocityMin="0" velocityMax="100" angleMin="0" angleMax="360" scaleMin="0.1" scaleMax="0.3" />
+          <Conditional scale="gte 0.95" />
+          <SpawnItem identifier="yamjMediumMudraptorEgg2" spawnPosition="This" />
+          <Remove />
+        </StatusEffect>
+      </Containable>
+    </ItemContainer>
+  </Item>
+  <Item name="" identifier="yamjMediumMudraptorEgg2" nameIdentifier="mudraptoregg" hideInMenus="true" health="50" damagedByExplosions="true" damagedByProjectiles="true" damagedByMeleeWeapons="true" damagedByRepairTools="true" category="Misc" scale="0.5" impactSoundTag="impact_soft">
+    <Upgrade gameVersion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.18" sourceRect="235,156,67,82" origin="0.5,0.5" />
+    <Deconstruct time="10">
+      <Item identifier="alienblood" />
+      <Item identifier="adrenalinegland" />
+    </Deconstruct>
+    <!-- rectangular body to prevent the egg from rolling -->
+    <Body width="65" height="75" friction="1.0" restitution="0.01" angularDamping="1.0" />
+    <ItemContainer capacity="1" maxStackSize="1" hideItems="true" showContainedStateIndicator="false" canBeSelected="true">
+      <GuiFrame relativeSize="0.15,0.2" anchor="Center" style="ItemUI" />
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="whitegoosplash" particleAmount="20" velocityMin="0" velocityMax="300" angleMin="0" angleMax="360" scaleMin="0.5" scaleMax="1.0" emitInterval="0" particlesPerSecond="0" highQualityCollisionDetection="False" copyEntityAngle="False" />
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="100" velocityMin="100" velocityMax="2000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+        <Sound file="Content/Sounds/Damage/Gore6.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="8" velocityMin="100" velocityMax="1000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnFire" target="This" condition="-5.0" />
+      <Containable items="antibloodloss1">
+        <!-- increase scale -->
+        <StatusEffect type="OnContaining" target="This" scale="0.005" />
+        <StatusEffect type="OnContaining" target="Contained" condition="-1" />
+        <StatusEffect type="OnContaining" target="This">
+          <Sound file="Content/Sounds/Damage/Gore6.ogg" range="500" />
+          <particleemitter particle="brownchunks" particleAmount="10" emitInterval="1000" velocityMin="0" velocityMax="500" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+          <Conditional scale="gte 0.75" />
+          <SpawnItem identifier="yamjLargeMudraptorEgg2" spawnPosition="This" />
+          <Remove />
+        </StatusEffect>
+      </Containable>
+    </ItemContainer>
+  </Item>
+  <Item name="" identifier="yamjLargeMudraptorEgg2" nameIdentifier="mudraptoregg" hideInMenus="true" health="100" damagedByExplosions="true" damagedByProjectiles="true" damagedByMeleeWeapons="true" damagedByRepairTools="true" category="Misc" scale="0.5" impactSoundTag="impact_soft">
+    <Upgrade gameVersion="0.10.0.0" scale="0.5" />
+    <Sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.18" sourceRect="80,105,124,147" origin="0.5,0.5" />
+    <Deconstruct time="10">
+      <Item identifier="alienblood" />
+      <Item identifier="alienblood" />
+      <Item identifier="adrenalinegland" />
+      <Item identifier="mudraptorshell" />
+    </Deconstruct>
+    <!-- rectangular body to prevent the egg from rolling -->
+    <Body width="120" height="120" friction="1.0" restitution="0.01" angularDamping="1.0" />
+    <ItemContainer capacity="1" maxStackSize="1" hideItems="true" showContainedStateIndicator="false" canBeSelected="true">
+      <GuiFrame relativeSize="0.15,0.2" anchor="Center" style="ItemUI" />
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="100" velocityMin="100" velocityMax="2000" angleMin="0" angleMax="360" scaleMin="0.4" scaleMax="0.6" />
+        <particleemitter particle="whitegoosplash" particleAmount="20" velocityMin="0" velocityMax="300" angleMin="0" angleMax="360" scaleMin="0.5" scaleMax="1.0" emitInterval="0" particlesPerSecond="0" highQualityCollisionDetection="False" copyEntityAngle="False" />
+        <Sound file="Content/Sounds/Damage/Gore7.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="mudrapeggbrownchunks" particleAmount="8" velocityMin="100" velocityMax="1000" angleMin="0" angleMax="360" scaleMin="0.2" scaleMax="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnFire" target="This" condition="-5.0" />
+      <!-- spawn a mudraptor and remove the item if scale is above 0.95 -->
+      <StatusEffect type="Always" target="This" condition="0" setValue="true">
+        <Conditional scale="gte 0.95" />
+        <!-- <SpawnCharacter speciesname="RaptorBaby" /> -->
+        <Remove />
+      </StatusEffect>
+      <Containable items="antibloodloss1">
+        <!-- increase scale -->
+        <StatusEffect type="OnContaining" target="This" scale="0.005" />
+        <StatusEffect type="OnContaining" target="Contained" condition="-1" />
+      </Containable>
+    </ItemContainer>
+    <LightComponent range="5" lightColor="127,196,196,61" powerConsumption="0" isOn="true" castShadows="false" allowInGameEditing="false" pulseFrequency="1" pulseAmount="0.30">
+      <sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.025" sourceRect="300,291,98,113" origin="0.5,0.6" alpha="1.0" />
+    </LightComponent>
+    <LightComponent range="40" lightColor="255,199,0,58" powerConsumption="0" isOn="true" castShadows="false" allowInGameEditing="false">
+      <sprite texture="Content/Items/CreatureLoot/CreatureLoot.png" depth="0.025" sourceRect="410,301,88,95" origin="0.5,0.6" alpha="1.0" />
+    </LightComponent>
+  </Item>
+  <!-- Mudraptor eggs END -->
+  
+  <!-- Mudraptor pet character, as an item -->
+  <Item name="" identifier="raptorBabyItem" scale="0.5" sonarSize="4" impactSoundTag="impact_soft" hideInMenus="true">
+    <InventoryIcon texture="%ModDir%/Content/Characters/RaptorBaby/RaptorBabyItems.png" sourceRect="0,0,128,128" origin="0.5,0.5" /> <!--TODO fix -->
+    <Sprite texture="%ModDir%/Content/Characters/RaptorBaby/RaptorBabyInHands.png" depth="0.54" sourceRect="0,0,128,223" origin="0.5,0.5" />
+    <Body width="150" height="80" density="10" />
+    <Holdable slots="RightHand+LeftHand" holdPos="15,-30" handle1="32,0" handle2="37,64" aimable="false">
+      <StatusEffect type="OnContained" target="This" condition="0.1" setValue="false" disableDeltaTime="false">
+        <Conditional condition="lt 100.0" />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This">
+        <Conditional condition="gte 95" />
+        <SpawnCharacter speciesName="RaptorBaby" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 85" /><Conditional condition="lt 95" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="25" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 75" /><Conditional condition="lt 85" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="50" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 65" /><Conditional condition="lt 75" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="75" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 55" /><Conditional condition="lt 65" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="100" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 45" /><Conditional condition="lt 55" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="125" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 35" /><Conditional condition="lt 45" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="150" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 25" /><Conditional condition="lt 35" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="175" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 15" /><Conditional condition="lt 25" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="200" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This" comparison="and">
+        <Conditional condition="gte 5" /><Conditional condition="lt 15" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="225" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targetType="This">
+        <Conditional condition="lt 5" />
+        <SpawnCharacter speciesName="RaptorBaby" afflictionOnSpawn="internaldamage" afflictionStrength="237" />
+        <Remove />
+      </StatusEffect>
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canBeSelected="false" canBePicked="true" pickKey="Select">
+      <sprite name="Worn Raptor Baby A" texture="%ModDir%/Content/Characters/RaptorBaby/RaptorBabyShoulder.png" limb="Torso" inheritLimbDepth="false" depth="0.49" inheritScale="false" ignoreLimbScale="false" scale="0.5" hideLimb="false" hideOtherWearables="false" sourceRect="0,0,153,223" origin="0.5,0.5" />
+      <sprite name="Worn Raptor Baby B" texture="%ModDir%/Content/Characters/RaptorBaby/RaptorBabyShoulder2.png" limb="Torso" inheritLimbDepth="true" inheritScale="false" ignoreLimbScale="false" scale="0.5" hideLimb="false" hideOtherWearables="false" sourceRect="0,0,153,223" origin="0.5,0.5" />
+    </Wearable>
+  </Item>
+</Items>

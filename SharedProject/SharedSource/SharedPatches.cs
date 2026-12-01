@@ -25,6 +25,28 @@ internal static partial class PatchTargets {
                 typeof(Camera)
             }) ??
         throw new Exception("Character.UpdateAll(float, Camera) not found");
+
+    // Private, and the same on both builds: ClientRead and ServerRead both funnel into it,
+    // so one patch covers settings arriving from either direction.
+    internal static MethodBase SettingsService_ReadSettings =>
+        AccessTools.DeclaredMethod(
+            typeof(SettingsService),
+            "ReadSettings", //private, no nameof
+            new[] {
+                typeof(Barotrauma.Networking.IReadMessage),
+                typeof(Barotrauma.Networking.Client)
+            }) ??
+        throw new Exception("SettingsService.ReadSettings(IReadMessage, Client) not found");
+}
+
+[HarmonyPatch] //a setting arrived over the network, re-bake the values it feeds
+internal static class SettingsServiceReadSettings {
+    private static MethodBase TargetMethod() => PatchTargets.SettingsService_ReadSettings;
+
+    private static void Postfix(SettingsService __instance) {
+        if (!ReferenceEquals(__instance, Plugin.SettingsService)) { return; }
+        YAMJConfig.ReapplyAllXml();
+    }
 }
 
 [HarmonyPatch] //Character.UpdateAll(deltaTime, Camera). self-explanatory. this is where i keep the timers

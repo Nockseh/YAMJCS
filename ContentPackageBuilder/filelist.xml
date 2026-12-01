@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPackage name="%ModName%" modversion="1.0" corepackage="false">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+
+  <Jobs file="%ModDir%/Content/Job/Jobs.xml" />
+  <TalentTrees file="%ModDir%/Content/Job/TalentTrees.xml" />
+  <Talents file="%ModDir%/Content/Job/Talents.xml" />
+
+  <Character file="%ModDir%/Content/Characters/Mudraptor_player/Mudraptor_player.xml" />
+  <Character file="%ModDir%/Content/Characters/RaptorBaby/RaptorBaby.xml" />
+  <Character file="%ModDir%/Content/Characters/Mudraptor_playerhusk/Mudraptor_playerhusk.xml" />
+
+  <Item file="%ModDir%/Content/Items/Raptoritems.xml" />
+  <Item file="%ModDir%/Content/Items/RaptorArmors.xml" />
+  <Item file="%ModDir%/Content/Items/RaptorBabies.xml" />
+  <Item file="%ModDir%/Content/Items/Overrides.xml" />
+  <Item file="%ModDir%/Content/Items/AppraisalItems.xml" />
+
+  <Afflictions file="%ModDir%/Content/Afflictions/huskaffictions.xml" />
+  <Afflictions file="%ModDir%/Content/Afflictions/afflictions.xml" />
+  <Afflictions file="%ModDir%/Content/Job/TalentAfflictions.xml" />
+
+  <Text file="%ModDir%/Content/Texts/English.xml" />
+  <Submarine file="%ModDir%/Content/Submarines/Dugong-Mudraptor Job.sub" />
+  <Sounds file="%ModDir%/Content/Sounds/sounds.xml" />
+  <LocationTypes file="%ModDir%/Content/Map/LocationTypesOverride.xml" />
+</ContentPackage>

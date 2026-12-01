@@ -3,24 +3,28 @@
   <PropertyGroup>
     <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
     <HasSharedItems>true</HasSharedItems>
-    <SharedGUID>3c1540c8-8235-4e85-8bff-9af5fe32fe99</SharedGUID>
+    <SharedGUID>7c1c5d04-3108-447b-8ce6-9f5effa614ec</SharedGUID>
   </PropertyGroup>
   <PropertyGroup Label="Configuration">
-    <Import_RootNamespace>SharedProject</Import_RootNamespace>
+    <Import_RootNamespace>SharedSource</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Networking.cs" />
+    <Content Include="$(MSBuildThisFileDirectory)SharedItems.props" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Animations.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\AssemblySettings.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\BondDoctor.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\RaptorAim.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\BondCaptain.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\BondDoctor.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\BondSecurity.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\CanOpener.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\CreatureAttack.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\CustomSettings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Periscope.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Plugin.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\RaptorAim.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\RaptorGut.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\RaptorInventory.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\RaptorNames.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\Periscope.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\CreatureAttack.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\RaptorSteering.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\SharedPatches.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SharedSource\TeslaHarness.cs" />

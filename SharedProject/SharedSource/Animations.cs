@@ -1,34 +1,38 @@
 ﻿using Barotrauma.Networking;
 using HarmonyLib;
 using FarseerPhysics;
+using Ladder = Barotrauma.Items.Components.Ladder;
 
 namespace YAMJCS;
 
 internal static class RaptorGait {
-    internal readonly record struct Gait(
+    internal readonly record struct Gait (
         float Center,
         float FrontReach,
         float KneeForward,
         float KneeFold,
         float KneeTorque,
-        float FoldTorque);
-
-    private const float IdleCenter = 50f; // ragdoll px, where the feet rest when standing still
+        float FoldTorque
+    );
     
-    internal static readonly Gait Walk = new(
+    internal static readonly Gait Walk = new (
         Center: 25f,
         FrontReach: 1f,
         KneeForward: 60f,
         KneeFold: 120f,
         KneeTorque: 3f,
-        FoldTorque: 3f);
-    internal static readonly Gait Run = new(
+        FoldTorque: 3f
+    );
+    internal static readonly Gait Run = new (
         Center: -25f,
         FrontReach: 0.75f,
         KneeForward: 90f,
         KneeFold: 120f,
         KneeTorque: 10f,
-        FoldTorque: 10f);
+        FoldTorque: 10f
+    );
+    
+    private const float IdleCenter = 50f; // ragdoll px, where the feet rest when standing still
 
     internal static bool Applies(FishAnimController anim) =>
         YAMJConfig.AnimOverrideEnabled && YAMJ.IsPlayerRaptor(anim.Character) && !anim.InWater && !anim.IsClimbing && anim.CanWalk;
@@ -41,13 +45,15 @@ internal static class RaptorGait {
         float t = Math.Clamp((currentSpeed - walkSpeed) / (runSpeed - walkSpeed), 0f, 1f);
 
         float Lerp(float a, float b) => MathHelper.Lerp(a, b, t);
-        return new Gait(
+        
+        return new Gait (
             Center: MathHelper.Lerp(IdleCenter, Lerp(Walk.Center, Run.Center), moveT),
             FrontReach: Lerp(Walk.FrontReach, Run.FrontReach),
             KneeForward: Lerp(Walk.KneeForward, Run.KneeForward),
             KneeFold: Lerp(Walk.KneeFold, Run.KneeFold),
             KneeTorque: Lerp(Walk.KneeTorque, Run.KneeTorque),
-            FoldTorque: Lerp(Walk.FoldTorque, Run.FoldTorque));
+            FoldTorque: Lerp(Walk.FoldTorque, Run.FoldTorque)
+        );
     }
     
     
@@ -129,15 +135,251 @@ internal static class RaptorGait {
     }
 }
 
-internal static class RaptorClimbPose {
-    internal static readonly float HeadTilt = MathHelper.ToRadians(-5);
-    internal static readonly float TorsoTilt = MathHelper.ToRadians(30);
-    internal static readonly float TailTilt = MathHelper.ToRadians(40);
-    internal const float HeadLift = 0.35f; // sim units (~35 px) head height target boost
+internal static class RaptorClimb {
+    private const float CenterGain = 12f;
+    private const float MaxCorrection = 3f;
+    private const float HeadRise = 0.8f;
+    private const float HeadForce = 4f;
+    private static readonly float TorsoAngle = MathHelper.ToRadians(70f);
+    private const float TorsoTorque = 50f;
 
-    // pose only; RaptorLadderCentering stays on regardless, climbing needs it
     internal static bool Applies(AnimController anim) =>
-        YAMJConfig.AnimOverrideEnabled && anim.IsClimbing && YAMJ.IsPlayerRaptor(anim.Character);
+        anim is FishAnimController && anim.IsClimbing && YAMJ.IsPlayerRaptor(anim.Character);
+
+    private static Vector2 LadderTop(AnimController anim, Item ladderItem) {
+        Vector2 pos = ConvertUnits.ToSimUnits(ladderItem.Rect.X + ladderItem.Rect.Width / 2f, ladderItem.Rect.Y);
+        Hull? currentHull = anim.CurrentHull;
+        if (currentHull is null && ladderItem.Submarine is not null) {
+            pos += ladderItem.Submarine.SimPosition;
+        } else if (currentHull?.Submarine is not null && currentHull.Submarine != ladderItem.Submarine && ladderItem.Submarine is not null) {
+            pos += ladderItem.Submarine.SimPosition - currentHull.Submarine.SimPosition;
+        } else if (currentHull?.Submarine is not null && ladderItem.Submarine is null) {
+            pos -= currentHull.Submarine.SimPosition;
+        }
+        return pos;
+    }
+
+    private static Ladder? GetLowestNearbyLadder(Character character, Ladder current, float threshold = 16f) {
+        foreach (Ladder other in Ladder.List) {
+            if (other == current || !other.Item.IsInteractable(character)) { continue; }
+            if (Math.Abs(other.Item.WorldPosition.X - current.Item.WorldPosition.X) > threshold) { continue; }
+            if (other.Item.WorldPosition.Y > current.Item.WorldPosition.Y) { continue; }
+            if (current.Item.WorldRect.Y - current.Item.Rect.Height - other.Item.WorldRect.Y > threshold) { continue; }
+            return other;
+        }
+        return null;
+    }
+
+    internal static void HoldOnLadder(FishAnimController anim) {
+        Character character = anim.Character;
+        if (character.SelectedSecondaryItem?.GetComponent<Ladder>() is not { } ladder) { return; }
+        PhysicsBody collider = anim.Collider;
+        Item ladderItem = ladder.Item;
+        GroundedMovementParams p = !character.Params.ForceSlowClimbing && anim.IsMovingFast ? anim.RunParams : anim.WalkParams;
+        float targetX = LadderTop(anim, ladderItem).X - 0.1f * p.ClimbBodyMoveDistance * anim.Dir;
+        float subVelocityX = anim.CurrentHull is null && ladderItem.Submarine is not null ? ladderItem.Submarine.Velocity.X : 0f;
+        Vector2 velocity = collider.LinearVelocity;
+        velocity.X = Math.Clamp((targetX - collider.SimPosition.X) * CenterGain, -MaxCorrection, MaxCorrection) + subVelocityX;
+        collider.LinearVelocity = velocity;
+        collider.FarseerBody.FixedRotation = false;
+        collider.AngularVelocity = MathUtils.GetShortestAngle(collider.Rotation, 0f) * 60f;
+    }
+    
+    //this whole fucking thing is ripped from vanilla. edits marked with //edited
+    internal static void Update(FishAnimController anim) {
+        Character character = anim.Character;
+        Ladder? ladder = character.SelectedSecondaryItem?.GetComponent<Ladder>();
+        if (character.IsIncapacitated) {
+            anim.Anim = AnimController.Animation.None;
+            return;
+        }
+        if (ladder == null) {
+            anim.StopClimbing();
+            return;
+        }
+        anim.onGround = false;
+        anim.IgnorePlatforms = true;
+        bool climbFast = !character.Params.ForceSlowClimbing && anim.IsMovingFast;
+        GroundedMovementParams animParams = climbFast ? anim.RunParams : anim.WalkParams;
+        bool slide = anim.targetMovement.Y < -0.1f; //edited: removed speed requirement for sliding
+        float maxClimbingSpeed = climbFast && !character.Params.ForceSlowClimbing ? anim.RunParams.ClimbSpeed : anim.WalkParams.ClimbSpeed;
+        Vector2 tempTargetMovement = anim.TargetMovement;
+        tempTargetMovement.Y = Math.Clamp(tempTargetMovement.Y, slide ? -animParams.SlideSpeed : -maxClimbingSpeed, maxClimbingSpeed * 0.5f); //edited: half upward speed
+        anim.movement = MathUtils.SmoothStep(anim.movement, tempTargetMovement, 0.3f);
+        Limb? leftFoot = GetClimbingLimb(LimbType.LeftFoot);
+        Limb? rightFoot = GetClimbingLimb(LimbType.RightFoot);
+        Limb? head = GetClimbingLimb(LimbType.Head);
+        Limb? torso = GetClimbingLimb(LimbType.Torso);
+        Limb? leftHand = GetClimbingLimb(LimbType.LeftHand) ?? GetClimbingLimb(LimbType.LeftArm);
+        Limb? rightHand = GetClimbingLimb(LimbType.RightHand) ?? GetClimbingLimb(LimbType.RightArm);
+        Vector2 ladderSimPos = ConvertUnits.ToSimUnits(ladder.Item.Rect.X + ladder.Item.Rect.Width / 2f, ladder.Item.Rect.Y);
+        Vector2 ladderSimSize = ConvertUnits.ToSimUnits(ladder.Item.Rect.Size.ToVector2());
+        Ladder? lowestNearbyLadder = GetLowestNearbyLadder(character, ladder);
+        if (lowestNearbyLadder != null && lowestNearbyLadder != ladder) {
+            ladderSimSize.Y = ConvertUnits.ToSimUnits(ladder.Item.WorldRect.Y - (lowestNearbyLadder.Item.WorldRect.Y - lowestNearbyLadder.Item.Rect.Size.Y));
+        }
+        float stepHeight = ConvertUnits.ToSimUnits(animParams.ClimbStepHeight);
+        if (anim.currentHull == null && ladder.Item.Submarine != null) {
+            ladderSimPos += ladder.Item.Submarine.SimPosition;
+        } else if (anim.currentHull?.Submarine != null && anim.currentHull.Submarine != ladder.Item.Submarine && ladder.Item.Submarine != null) {
+            ladderSimPos += ladder.Item.Submarine.SimPosition - anim.currentHull.Submarine.SimPosition;
+        } else if (anim.currentHull?.Submarine != null && ladder.Item.Submarine == null) {
+            ladderSimPos -= anim.currentHull.Submarine.SimPosition;
+        }
+        float bottomPos = anim.Collider.SimPosition.Y - anim.ColliderHeightFromFloor - anim.Collider.Radius - anim.Collider.Height / 2f;
+        float torsoPos = anim.TorsoPosition ?? 0f;
+        float bodyMoveForce = animParams.ClimbBodyMoveForce;
+        float bodyMoveDist = animParams.ClimbBodyMoveDistance * anim.Dir;
+        bool hasLostFeet = rightFoot == null && leftFoot == null && anim.GetLimb(LimbType.RightFoot, excludeSevered: false) != null && anim.GetLimb(LimbType.LeftFoot, excludeSevered: false) != null;
+        if (torso != null && !hasLostFeet) {
+            anim.MoveLimb(torso, new Vector2(ladderSimPos.X - 0.35f * bodyMoveDist, bottomPos + torsoPos), bodyMoveForce);
+            torso.body.SmoothRotate(TorsoAngle * anim.Dir, TorsoTorque); //edited: added torso torque
+        }
+        if (head != null) {
+            float headPos = torsoPos + HeadRise; //edited: raised head pos
+            anim.MoveLimb(head, new Vector2(ladderSimPos.X - 0.2f * bodyMoveDist, bottomPos + headPos), HeadForce); //edited: changed head force
+        }
+        anim.Collider.MoveToPos(new Vector2(ladderSimPos.X - 0.1f * bodyMoveDist, anim.Collider.SimPosition.Y), bodyMoveForce);
+        Vector2 handPos = new Vector2(ladderSimPos.X, bottomPos + torsoPos + anim.movement.Y * 0.1f - ladderSimPos.Y);
+        if (climbFast) {
+            handPos.Y -= stepHeight;
+        }
+        float handMoveForce = animParams.ClimbHandMoveForce;
+        handPos.Y = Math.Min(-0.5f, handPos.Y);
+        if ((!anim.Aiming || character.Inventory?.GetItemInLimbSlot(InvSlotType.RightHand)?.GetComponent<Barotrauma.Items.Components.Holdable>()?.ControlPose != true || Math.Abs(anim.movement.Y) > 0.01f) && rightHand != null) {
+            anim.MoveLimb(rightHand, new Vector2(slide ? handPos.X + ladderSimSize.X * 0.75f : handPos.X, (slide ? handPos.Y + stepHeight : MathUtils.Round(handPos.Y, stepHeight * 2f)) + ladderSimPos.Y), handMoveForce);
+            rightHand.body.ApplyTorque(anim.Dir * 2f);
+        }
+        if ((!anim.Aiming || character.Inventory?.GetItemInLimbSlot(InvSlotType.LeftHand)?.GetComponent<Barotrauma.Items.Components.Holdable>()?.ControlPose != true || Math.Abs(anim.movement.Y) > 0.01f) && leftHand != null) {
+            anim.MoveLimb(leftHand, new Vector2(handPos.X - ladderSimSize.X * (slide ? 1f : 0.5f), (slide ? handPos.Y + stepHeight : MathUtils.Round(handPos.Y - stepHeight, stepHeight * 2f) + stepHeight) + ladderSimPos.Y), handMoveForce);
+            leftHand.body.ApplyTorque(anim.Dir * 2f);
+        }
+        float stepHeightAdjustment = stepHeight * 2.7f;
+        Vector2 footPos = new Vector2(handPos.X - anim.Dir * 0.05f, bottomPos + anim.ColliderHeightFromFloor - stepHeightAdjustment - ladderSimPos.Y);
+        if (climbFast) {
+            footPos.Y += stepHeight;
+        }
+        Limb? leftLeg = GetClimbingLimb(LimbType.LeftLeg);
+        Limb? rightLeg = GetClimbingLimb(LimbType.RightLeg);
+        if (footPos.Y > -ladderSimSize.Y - 0.2f && leftFoot != null && rightFoot != null && leftLeg != null && rightLeg != null) {
+            Limb refLimb = GetClimbingLimb(LimbType.Waist) ?? GetClimbingLimb(LimbType.Torso) ?? anim.MainLimb;
+            bool leftLegBackwards = Math.Abs(leftLeg.body.Rotation - refLimb.body.Rotation) > MathHelper.Pi;
+            bool rightLegBackwards = Math.Abs(rightLeg.body.Rotation - refLimb.body.Rotation) > MathHelper.Pi;
+            float footMoveForce = animParams.ClimbFootMoveForce;
+            if (slide) {
+                if (!leftLegBackwards) {
+                    anim.MoveLimb(leftFoot, new Vector2(footPos.X - ladderSimSize.X * 0.5f, footPos.Y + ladderSimPos.Y), footMoveForce, pullFromCenter: true);
+                }
+                if (!rightLegBackwards) {
+                    anim.MoveLimb(rightFoot, new Vector2(footPos.X, footPos.Y + ladderSimPos.Y), footMoveForce, pullFromCenter: true);
+                }
+            } else {
+                float leftFootPos = MathUtils.Round(footPos.Y + stepHeight, stepHeight * 2f) - stepHeight;
+                float prevLeftFootPos = MathUtils.Round(anim.prevFootPos + stepHeight, stepHeight * 2f) - stepHeight;
+                if (!leftLegBackwards) {
+                    anim.MoveLimb(leftFoot, new Vector2(footPos.X, leftFootPos + ladderSimPos.Y), footMoveForce, pullFromCenter: true);
+                }
+                float rightFootPos = MathUtils.Round(footPos.Y, stepHeight * 2f);
+                float prevRightFootPos = MathUtils.Round(anim.prevFootPos, stepHeight * 2f);
+                if (!rightLegBackwards) {
+                    anim.MoveLimb(rightFoot, new Vector2(footPos.X, rightFootPos + ladderSimPos.Y), footMoveForce, pullFromCenter: true);
+                }
+#if CLIENT
+                if (Math.Abs(leftFootPos - prevLeftFootPos) > stepHeight && leftFoot.LastImpactSoundTime < Timing.TotalTime - 0.4f) {
+                    SoundPlayer.PlaySound("footstep_armor_heavy", leftFoot.WorldPosition, hullGuess: anim.currentHull);
+                    leftFoot.LastImpactSoundTime = (float)Timing.TotalTime;
+                }
+                if (Math.Abs(rightFootPos - prevRightFootPos) > stepHeight && rightFoot.LastImpactSoundTime < Timing.TotalTime - 0.4f) {
+                    SoundPlayer.PlaySound("footstep_armor_heavy", rightFoot.WorldPosition, hullGuess: anim.currentHull);
+                    rightFoot.LastImpactSoundTime = (float)Timing.TotalTime;
+                }
+#endif
+                anim.prevFootPos = footPos.Y;
+            }
+            if (!leftLegBackwards) {
+                leftLeg.body.ApplyTorque(anim.Dir * -8f);
+            }
+            if (!rightLegBackwards) {
+                rightLeg.body.ApplyTorque(anim.Dir * -8f);
+            }
+        }
+        float movementFactor = handPos.Y / stepHeight * MathHelper.Pi;
+        movementFactor = 0.8f + Math.Abs(MathF.Sin(movementFactor));
+        Vector2 subSpeed = anim.currentHull != null || ladder.Item.Submarine == null ? Vector2.Zero : ladder.Item.Submarine.Velocity;
+        Vector2 climbForce = new Vector2(0f, anim.movement.Y) * movementFactor;
+        if (!anim.InWater) {
+            climbForce.Y += 0.3f * movementFactor;
+        }
+        if (character.SimPosition.Y > ladderSimPos.Y) {
+            climbForce.Y = Math.Min(0f, climbForce.Y);
+        }
+        float minHeightFromFloor = anim.ColliderHeightFromFloor / 2f + anim.Collider.Height;
+        if (anim.floorFixture != null && !anim.floorFixture.CollisionCategories.HasFlag(FarseerPhysics.Dynamics.Category.Cat4) && !anim.floorFixture.CollisionCategories.HasFlag(FarseerPhysics.Dynamics.Category.Cat3) && character.SimPosition.Y < anim.standOnFloorY + minHeightFromFloor) {
+            climbForce.Y = MathHelper.Clamp((anim.standOnFloorY + minHeightFromFloor - character.SimPosition.Y) * 5f, climbForce.Y, 1f);
+        }
+        anim.Collider.ApplyForce((climbForce * 20f + subSpeed * 50f) * anim.Collider.Mass);
+        if (!ladder.Item.Prefab.Triggers.Any()) {
+            character.ReleaseSecondaryItem();
+            return;
+        }
+        Rectangle trigger = ladder.Item.Prefab.Triggers.FirstOrDefault();
+        trigger = ladder.Item.TransformTrigger(trigger);
+        bool isRemote = false;
+        bool isClimbing = true;
+        if (GameMain.NetworkMember != null && GameMain.NetworkMember.IsClient) {
+            isRemote = character.IsRemotelyControlled;
+        }
+        if (!isRemote && (character.IsKeyDown(InputType.Left) || character.IsKeyDown(InputType.Right)) && !character.IsKeyDown(InputType.Up) && !character.IsKeyDown(InputType.Down)) {
+            isClimbing = false;
+        }
+        if (!isClimbing) {
+            character.StopClimbing();
+            anim.IgnorePlatforms = false;
+        }
+
+        Limb? GetClimbingLimb(LimbType limbType) {
+            if (anim.HasMultipleLimbsOfSameType) {
+                return anim.GetLimb(limbType, excludeSevered: true, excludeLimbsWithSecondaryType: false, useSecondaryType: true) ?? anim.GetLimb(limbType, excludeSevered: true, excludeLimbsWithSecondaryType: true);
+            }
+            return anim.GetLimb(limbType);
+        }
+    }
+}
+
+//replaces vanilla ladder climbing for player raptors with a copy that holds the body upright
+[HarmonyPatch(typeof(AnimController), nameof(AnimController.UpdateClimbing))]
+internal static class RaptorClimbReplace {
+    private static bool Prefix(AnimController __instance) {
+        if (!YAMJConfig.AnimOverrideEnabled || __instance is not FishAnimController fish || !YAMJ.IsPlayerRaptor(fish.Character)) { return true; }
+        RaptorClimb.Update(fish);
+        return false;
+    }
+}
+
+//vanilla tests ladder reach along the collider's spritesheet axis, which points sideways once the climbing collider is upright; retest it vertically
+[HarmonyPatch]
+internal static class RaptorClimbLadderReach {
+    private static MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(Character), nameof(Character.CanInteractWith), new[] { typeof(Item), typeof(float).MakeByRefType(), typeof(bool), typeof(bool) }) ??
+        throw new Exception("Character.CanInteractWith(Item, out float, bool, bool) not found");
+
+    private static void Postfix(Character __instance, Item item, ref float distanceToItem, ref bool __result) {
+        if (__result || item != __instance.SelectedSecondaryItem || item.GetComponent<Ladder>() is null) { return; }
+        if (!RaptorClimb.Applies(__instance.AnimController) || !__instance.CanInteract || !item.IsInteractable(__instance)) { return; }
+        Vector2 position = __instance.WorldPosition;
+        if (item.IsInsideTrigger(position + new Vector2(0f, 20f)) || item.IsInsideTrigger(position - new Vector2(0f, 60f))) {
+            distanceToItem = 0f;
+            __result = true;
+        }
+    }
+}
+
+//keeps the collider upright and centered on the ladder while climbing
+[HarmonyPatch(typeof(FishAnimController), nameof(FishAnimController.UpdateAnim))]
+internal static class RaptorClimbCollider {
+    private static void Postfix(FishAnimController __instance) {
+        if (RaptorClimb.Applies(__instance)) { RaptorClimb.HoldOnLadder(__instance); }
+    }
 }
 
 internal static class RaptorSitPose {
@@ -191,67 +433,55 @@ internal static class RaptorSitPose {
         return IsCrouchHeld(fish.Character);
     }
     
-    //-- Networking --//
-    private const string NetId = "YAMJCS.RaptorCrouch";
     private const double ResendInterval = 2.0; //seconds
-    private static INetworkingService? _networkingService;
-    
-    internal static void Initialize(INetworkingService? netService) {
-        _networkingService = netService;
-        if (_networkingService is null) {
-            YAMJ.Log("No networking service; other players won't see raptors sit.");
-            return;
-        }
-        #if CLIENT
-            remoteCrouching.Clear();
-            _networkingService.Receive(NetId, ReceiveCrouch);
-        #elif SERVER
-            lastSent.Clear();
-        #endif
+
+#if CLIENT
+    private static readonly HashSet<ushort> remoteCrouching = new();
+
+    // Called from Plugin.InitProjectSpecific, i.e. during Init(), before content load.
+    internal static void InitializeNetworking() {
+        remoteCrouching.Clear();
+        Networking.RegisterHeaders();
+        Networking.RegisterHandler<RaptorCrouchMessage>(OnCrouchReceived);
     }
-    
-    #if CLIENT
-        private static readonly HashSet<ushort> remoteCrouching = new();
 
-        private static void ReceiveCrouch(IReadMessage msg) {
-            ushort characterId = msg.ReadUInt16();
-            bool held = msg.ReadBoolean();
-            if (held) {
-                remoteCrouching.Add(characterId);
-            } else {
-                remoteCrouching.Remove(characterId);
-            }
+    private static void OnCrouchReceived(RaptorCrouchMessage state) {
+        if (state.Held) {
+            remoteCrouching.Add(state.CharacterId);
+        } else {
+            remoteCrouching.Remove(state.CharacterId);
         }
-    #endif
-    
-    #if SERVER
-        private readonly record struct SentState(bool Held, double Time);
-        private static readonly Dictionary<ushort, SentState> lastSent = new();
-    
-        //called every animation update for every creature
-        internal static void ServerUpdate(Character character) {
-            if (_networkingService is null || GameMain.Server is null) { return; }
-            if (!YAMJ.IsPlayerRaptor(character)) { return; }
+    }
+#endif
 
-            bool held = YAMJConfig.AnimOverrideEnabled && !character.IsIncapacitated && character.IsKeyDown(InputType.Crouch);
-            double currentTime = Timing.TotalTime;
-            if (lastSent.TryGetValue(character.ID, out SentState sent)) {
-                bool changed = sent.Held != held;
-                bool shouldResend = held && currentTime - sent.Time >= ResendInterval;
-                if (!changed && !shouldResend) { return; }
-            } else if (!held) {
-                return; // never sent & not held
-            }
+#if SERVER
+    private readonly record struct SentState(bool Held, double Time);
+    private static readonly Dictionary<ushort, SentState> lastSent = new();
 
-            lastSent[character.ID] = new SentState(held, currentTime);
-            foreach (Client client in GameMain.Server.ConnectedClients) {
-                IWriteMessage msg = _networkingService.Start(NetId);
-                msg.WriteUInt16(character.ID);
-                msg.WriteBoolean(held);
-                _networkingService.SendToClient(msg, client.Connection, DeliveryMethod.Reliable);
-            }
+    internal static void InitializeNetworking() {
+        lastSent.Clear();
+        Networking.RegisterHeaders();
+    }
+
+    //called every animation update for every creature
+    internal static void ServerUpdate(Character character) {
+        if (GameMain.Server is null) { return; }
+        if (!YAMJ.IsPlayerRaptor(character)) { return; }
+
+        bool held = YAMJConfig.AnimOverrideEnabled && !character.IsIncapacitated && character.IsKeyDown(InputType.Crouch);
+        double currentTime = Timing.TotalTime;
+        if (lastSent.TryGetValue(character.ID, out SentState sent)) {
+            bool changed = sent.Held != held;
+            bool shouldResend = held && currentTime - sent.Time >= ResendInterval;
+            if (!changed && !shouldResend) { return; }
+        } else if (!held) {
+            return; // never sent & not held
         }
-    #endif
+
+        lastSent[character.ID] = new SentState(held, currentTime);
+        Networking.Broadcast(new RaptorCrouchMessage { CharacterId = character.ID, Held = held });
+    }
+#endif
 }
 
 //makes the legs go limp while sitting
@@ -285,16 +515,11 @@ internal static class RaptorPose_SitForces {
     }
 }
 
-//torso angle edit for climbing/sitting poses
+//torso angle edit for sitting pose
 [HarmonyPatch(typeof(AnimController), nameof(AnimController.TorsoAngle), MethodType.Getter)]
 internal static class RaptorPose_Torso {
     private static void Postfix(AnimController __instance, ref float? __result) {
-        if (!__result.HasValue) { return; }
-        if (RaptorClimbPose.Applies(__instance)) {
-            __result += RaptorClimbPose.TorsoTilt;
-        } else if (RaptorSitPose.Applies(__instance)) {
-            __result += RaptorSitPose.TorsoTilt;
-        }
+        if (__result.HasValue && RaptorSitPose.Applies(__instance)) { __result += RaptorSitPose.TorsoTilt; }
     }
 }
 
@@ -306,62 +531,19 @@ internal static class RaptorPose_TorsoPos {
     }
 }
 
-//head angle edit for climbing/sitting pose
+//head angle edit for sitting pose
 [HarmonyPatch(typeof(AnimController), nameof(AnimController.HeadAngle), MethodType.Getter)]
 internal static class RaptorPose_HeadAngle {
     private static void Postfix(AnimController __instance, ref float? __result) {
-        if (!__result.HasValue) { return; }
-        if (RaptorClimbPose.Applies(__instance)) {
-            __result += RaptorClimbPose.HeadTilt;
-        } else if (RaptorSitPose.Applies(__instance)) {
-            __result += RaptorSitPose.HeadTilt;
-        }
+        if (__result.HasValue && RaptorSitPose.Applies(__instance)) { __result += RaptorSitPose.HeadTilt; }
     }
 }
 
-//head height edit for climbing/sitting pose
+//head height edit for sitting pose
 [HarmonyPatch(typeof(AnimController), nameof(AnimController.HeadPosition), MethodType.Getter)]
 internal static class RaptorPose_HeadPos {
     private static void Postfix(AnimController __instance, ref float? __result) {
-        if (!__result.HasValue) { return; }
-        if (RaptorClimbPose.Applies(__instance)) {
-            __result += RaptorClimbPose.HeadLift;
-        } else if (RaptorSitPose.Applies(__instance)) {
-            __result += RaptorSitPose.HeadLift;
-        }
-    }
-}
-
-//tail angle edit for climbing pose
-[HarmonyPatch(typeof(FishAnimController), nameof(FishAnimController.TailAngle), MethodType.Getter)]
-internal static class RaptorPose_TailAngle {
-    private static void Postfix(FishAnimController __instance, ref float? __result) {
-        if (__result.HasValue && RaptorClimbPose.Applies(__instance)) { __result += RaptorClimbPose.TailTilt; }
-    }
-}
-
-//assists raptors in climbing ladders by centering them properly when climbing
-[HarmonyPatch(typeof(FishAnimController), nameof(FishAnimController.UpdateAnim))]
-internal static class RaptorLadderCentering {
-    private const float CenterGain = 12f; // how hard it snaps onto the ladder line (1/s)
-    private const float MaxCorrection = 3f; // cap on sideways correction speed (sim units/s)
-    private const float Offset = 0.10f; //20px body offset from ladder
-
-    private static void Postfix(FishAnimController __instance) {
-        Character character = __instance.Character;
-        if (!__instance.IsClimbing || !YAMJ.IsPlayerRaptor(character)) { return; }
-        if (character.SelectedSecondaryItem?.GetComponent<Barotrauma.Items.Components.Ladder>() is not { } ladder) { return; }
-
-        PhysicsBody collider = __instance.Collider;
-
-        float targetX = ladder.Item.SimPosition.X - __instance.Dir * Offset;
-        float distX = targetX - collider.SimPosition.X;
-        Vector2 vel = collider.LinearVelocity;
-        vel.X = Math.Clamp(distX * CenterGain, -MaxCorrection, MaxCorrection);
-        collider.LinearVelocity = vel;
-
-        collider.FarseerBody.FixedRotation = false;
-        collider.AngularVelocity = MathUtils.GetShortestAngle(collider.Rotation, 0f) * 60f;
+        if (__result.HasValue && RaptorSitPose.Applies(__instance)) { __result += RaptorSitPose.HeadLift; }
     }
 }
 
@@ -396,7 +578,7 @@ internal static class FishControllerUpdateWalkAnim {
 }
 
 #if SERVER
-//send pRaptors crouch key status to clients, runs every update
+//send pRaptors crouch key status to clients
 [HarmonyPatch(typeof(FishAnimController), nameof(FishAnimController.UpdateAnim))]
 internal static class RaptorSitNet_ServerUpdate {
     private static void Postfix(FishAnimController __instance) {

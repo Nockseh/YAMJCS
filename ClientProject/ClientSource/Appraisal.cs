@@ -1,5 +1,6 @@
 ﻿using Barotrauma.Items.Components;
 using HarmonyLib;
+using JetBrains.Annotations;
 using Label = Barotrauma.Label;
 
 namespace YAMJCS;
@@ -55,115 +56,119 @@ internal static partial class PatchTargets {
 }
 
 internal static class Appraisal {
-    private static readonly (Identifier[] itemTag, Identifier[] appraisalTalents, string langTag)[] itemCategories = {
-    // tags higher on the list take priority
-        (["textdisplay"], 
-            ["yamjSpeechCombat", "yamjSpeechAdvanced"],  
+    private static readonly (Identifier[] itemTag, Identifier[] appraisalTalents, string langTag)[] itemCategories = [
+        // tags higher on the list take priority
+        ([Id("textdisplay")], 
+            [Id("yamjSpeechCombat"), Id("yamjSpeechAdvanced")],  
             "textdisplay"),
             
-        (["bottle"],
-            ["yamjSpeechBasic", "yamjSpeechAdvanced"],
+        ([Id("bottle")],
+            [Id("yamjSpeechBasic"), Id("yamjSpeechAdvanced")],
             "bottle"),
             
-        (["stick", "reactorfuel"],
-            ["yamjSpeechBasic", "yamjCanUseTools"],
+        ([Id("stick"), Id("reactorfuel")],
+            [Id("yamjSpeechBasic"), Id("yamjCanUseTools")],
             "stick"),
             
-        (["weapon"], 
-            ["yamjSpeechCombat", "yamjSpeechAdvanced"],  
+        ([Id("weapon")], 
+            [Id("yamjSpeechCombat"), Id("yamjSpeechAdvanced")],  
             "weapon"),
             
-        (["tool"],
-            ["yamjCanUseTools", "yamjSpeechBasic", "yamjSpeechAdvanced"],   
+        ([Id("tool")],
+            [Id("yamjCanUseTools"), Id("yamjSpeechBasic"), Id("yamjSpeechAdvanced")],   
             "repairTool"),
             
-        (["ore"],
-            ["yamjSpeechAdvanced"],
+        ([Id("ore")],
+            [Id("yamjSpeechAdvanced")],
             "ore"),
             
-        (["clothing"],
-            ["yamjSpeechAdvanced"],
+        ([Id("clothing")],
+            [Id("yamjSpeechAdvanced")],
             "clothing"),
             
-        (["deepdiving"],
-            ["yamjSpeechAdvanced"],
+        ([Id("deepdiving")],
+            [Id("yamjSpeechAdvanced")],
             "deepdiving"),
             
-        (["medical", "chem"],
-            ["yamjBondDoctor"],
+        ([Id("medical"), Id("chem")],
+            [Id("yamjBondDoctor")],
             "medichem"),
             
-        (["ammobox"],
-            ["yamjSpeechCombat", "yamjSpeechAdvanced"],
+        ([Id("ammobox")],
+            [Id("yamjSpeechCombat"), Id("yamjSpeechAdvanced")],
             "ammobox"),
             
-        (["handheldammo"],
-            ["yamjSpeechCombat", "yamjSpeechAdvanced"],
+        ([Id("handheldammo")],
+            [Id("yamjSpeechCombat"), Id("yamjSpeechAdvanced")],
             "ammosmall"),
             
-        (["scooter"],
-            ["yamjSpeechAdvanced"],
+        ([Id("scooter")],
+            [Id("yamjSpeechAdvanced")],
             "scooter"),
             
-        (["alienartifact"],
-            ["yamjSpeechAdvanced"],
+        ([Id("alienartifact")],
+            [Id("yamjSpeechAdvanced")],
             "alienlarge"),
             
-        (["smallalienartifact"],
-            ["yamjSpeechAdvanced"],
+        ([Id("smallalienartifact")],
+            [Id("yamjSpeechAdvanced")],
             "aliensmall"),
         
-        (["helmet"],
-            ["yamjSpeechAdvanced", "yamjSpeechCombat"],
+        ([Id("helmet")],
+            [Id("yamjSpeechAdvanced"), Id("yamjSpeechCombat")],
             "helmet"),
             
-        (["sonar", "smalldevice", "detonator", "scanner"],
-            ["yamjSpeechAdvanced"],
+        ([Id("sonar"), Id("smalldevice"), Id("detonator"), Id("scanner")],
+            [Id("yamjSpeechAdvanced")],
             "smalldevice"),
             
-        (["sensor"],
-            ["yamjSpeechAdvanced"],
+        ([Id("sensor")],
+            [Id("yamjSpeechAdvanced")],
             "sensor"),
             
-        (["turretammosource", "pump", "sonartransducer", "machine", "battery", "batterycellrecharger", "supercapacitor"],
-            ["yamjSpeechAdvanced", "yamjSpeechCombat"],
+        ([Id("turretammosource"), Id("pump"), Id("sonartransducer"), Id("machine"), Id("battery"), Id("batterycellrecharger"), Id("supercapacitor")],
+            [Id("yamjSpeechAdvanced"), Id("yamjSpeechCombat")],
             "machine"),
             
-        (["computer", "command"],
-            ["yamjSpeechAdvanced", "yamjBondCaptain"],
+        ([Id("computer"), Id("command")],
+            [Id("yamjSpeechAdvanced"), Id("yamjBondCaptain")],
             "computer"),
             
-        (["door"],
-            ["yamjSpeechBasic", "yamjSpeechAdvanced"],
+        ([Id("door")],
+            [Id("yamjSpeechBasic"), Id("yamjSpeechAdvanced")],
             "door"),
             
-        (["circuitboxcomponent", "signal", "mobilebattery"],
-            ["yamjSpeechAdvanced"],
-            "tech"),
+        ([Id("circuitboxcomponent"), Id("signal"), Id("mobilebattery")],
+            [Id("yamjSpeechAdvanced")],
+            "tech")
+    ];
+
+    private static readonly Dictionary<Identifier, Identifier[]> additionalTagTable = new() {
+        [Id("textdisplay")] = [Id("textdisplay")],
+        [Id("radiojammer")] = [Id("smalldevice")],
+        [Id("handhelditemfinder")] = [Id("smalldevice")],
+        [Id("reactorpda")] = [Id("smalldevice")],
+        [Id("weldingfueltank")] = [Id("bottle")],
+        [Id("incendiumfueltank")] = [Id("bottle")],
+        [Id("oxygentank")] = [Id("bottle")],
+        [Id("oxygenitetank")] = [Id("bottle")],
+        [Id("circuitbox")] = [Id("machine")],
+        [Id("chargingdock")] = [Id("machine")],
+        [Id("terminal")] = [Id("computer")],
+        [Id("handheldterminal")] = [Id("computer")],
+        [Id("outpostterminal")] = [Id("computer")],
+        [Id("flare")] = [Id("stick")],
+        [Id("alienflare")] = [Id("stick")],
+        [Id("glowstick")] = [Id("stick")],
+        [Id("flashlight")] = [Id("stick")],
+        [Id("stunbaton")] = [Id("stick")],
+        [Id("cigar")] = [Id("stick")],
+        [Id("depletedfuel")] = [Id("stick")],
     };
 
-    private static Dictionary<Identifier, Identifier[]> additionalTagTable = new() {
-        ["textdisplay"] = ["textdisplay"],
-        ["radiojammer"] = ["smalldevice"],
-        ["handhelditemfinder"] = ["smalldevice"],
-        ["reactorpda"] = ["smalldevice"],
-        ["weldingfueltank"] = ["bottle"],
-        ["incendiumfueltank"] = ["bottle"],
-        ["oxygentank"] = ["bottle"],
-        ["oxygenitetank"] = ["bottle"],
-        ["circuitbox"] = ["machine"],
-        ["chargingdock"] = ["machine"],
-        ["terminal"] = ["computer"],
-        ["handheldterminal"] = ["computer"],
-        ["outpostterminal"] = ["computer"],
-        ["flare"] = ["stick"],
-        ["alienflare"] = ["stick"],
-        ["glowstick"] = ["stick"],
-        ["flashlight"] = ["stick"],
-        ["stunbaton"] = ["stick"],
-        ["cigar"] = ["stick"],
-        ["depletedfuel"] = ["stick"],
-    };
+    private static Identifier Id(string str) {
+        return str.ToIdentifier();
+    }
     
     private static readonly Dictionary<Identifier, Identifier[]?> inferredTagCache = new();
     private static readonly Dictionary<string, ItemPrefab?> artPrefabCache = new();

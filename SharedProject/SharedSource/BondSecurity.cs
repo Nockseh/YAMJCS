@@ -21,12 +21,10 @@ internal static partial class PatchTargets {
             typeof(GameSession),
             nameof(GameSession.StartRound),
             new[] {
-                typeof(LevelData),
-                typeof(bool),
-                typeof(SubmarineInfo),
-                typeof(SubmarineInfo)
+                typeof(LevelData),  //levelData
+                typeof(bool)        //mirrorLevel
             }) ??
-        throw new Exception("GameSession.StartRound(LevelData, bool, SubmarineInfo, SubmarineInfo) not found");
+        throw new Exception("GameSession.StartRound(LevelData, bool) not found");
 }
 
 //also see: Client/RaptorLocator.cs

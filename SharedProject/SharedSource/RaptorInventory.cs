@@ -9,41 +9,46 @@ internal static partial class PatchTargets {
             typeof(CharacterInventory),
             nameof(CharacterInventory.TryPutItem),
             new[] {
-                typeof(Item),   //item
-                typeof(int),    //index
-                typeof(bool),   //allowSwapping
-                typeof(bool),   //allowCombine
-                typeof(Character),//user
-                typeof(bool),   //createNetworkEvent = true
-                typeof(bool),   //ignoreCondition = false
-                typeof(bool)    //triggerOnInsertedEffects = true
+                typeof(Item),       //item
+                typeof(int),        //index
+                typeof(bool),       //allowSwapping
+                typeof(bool),       //allowCombine
+                typeof(Character),  //user
+                typeof(bool),       //createNetworkEvent
+                typeof(bool),       //ignoreCondition
+                typeof(bool),       //triggerOnInsertedEffects
+                typeof(bool),       //ignoreStuckInHand
+                typeof(bool)        //allowReplacingIntactLimb
             }) ??
-        throw new Exception("CharacterInventory.TryPutItem(Item, int, bool, bool, Character, ...) not found");
+        throw new Exception("CharacterInventory.TryPutItem(Item, int, bool, bool, Character, bool, bool, bool, bool, bool) not found");
 
     internal static MethodBase CharacterInventory_CanBePutInSlot =>
         AccessTools.Method(
             typeof(CharacterInventory),
             nameof(CharacterInventory.CanBePutInSlot),
             new[] {
-                typeof(Item),
-                typeof(int),
-                typeof(bool)
+                typeof(Item),   //item
+                typeof(int),    //i
+                typeof(bool),   //ignoreCondition
+                typeof(bool)    //allowReplacingIntactLimb
             }) ??
-        throw new Exception("CharacterInventory.CanBePutInSlot(Item, int, bool) not found");
+        throw new Exception("CharacterInventory.CanBePutInSlot(Item, int, bool, bool) not found");
 
     internal static MethodBase CharacterInventory_TryPutItem_AllowedSlots =>
         AccessTools.Method(
             typeof(CharacterInventory),
             nameof(CharacterInventory.TryPutItem),
             new[] {
-                typeof(Item),
-                typeof(Character),
-                typeof(IEnumerable<InvSlotType>),
-                typeof(bool),
-                typeof(bool),
-                typeof(bool)
+                typeof(Item),                       //item
+                typeof(Character),                  //user
+                typeof(IEnumerable<InvSlotType>),   //allowedSlots
+                typeof(bool),                       //createNetworkEvent
+                typeof(bool),                       //ignoreCondition
+                typeof(bool),                       //triggerOnInsertedEffects
+                typeof(bool),                       //ignoreStuckInHand
+                typeof(bool)                        //allowReplacingIntactLimb
             }) ??
-        throw new Exception("CharacterInventory.TryPutItem(Item, Character, IEnumerable<InvSlotType>, ...) not found");
+        throw new Exception("CharacterInventory.TryPutItem(Item, Character, IEnumerable<InvSlotType>, bool, bool, bool, bool, bool) not found");
 
 #if CLIENT
 // unfortunately the client determines if it even sends the request to server so i gotta patch that too

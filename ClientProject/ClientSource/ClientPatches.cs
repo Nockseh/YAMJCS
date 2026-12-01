@@ -62,13 +62,14 @@ internal static partial class PatchTargets {
             typeof(Item),
             nameof(Item.Draw),
             new[] {
-                typeof(SpriteBatch),
-                typeof(bool),
-                typeof(bool),
-                typeof(Color?),
-                typeof(float?)
+                typeof(SpriteBatch),    //spriteBatch
+                typeof(bool),           //editing
+                typeof(bool),           //back
+                typeof(Color?),         //overrideColor
+                typeof(float?),         //overrideDepth
+                typeof(float?)          //highlightBlurDistance
             }) ??
-        throw new Exception("Item.Draw(SpriteBatch, bool, bool, Color?, float?) not found");
+        throw new Exception("Item.Draw(SpriteBatch, bool, bool, Color?, float?, float?) not found");
         
     internal static MethodBase CrewManager_UpdateOrderDrag =>
         AccessTools.DeclaredMethod(
@@ -80,8 +81,29 @@ internal static partial class PatchTargets {
         AccessTools.Method(
             typeof(CrewManager),
             nameof(CrewManager.AddCharacter),
-            new[] { typeof(Character) }) ??
-        throw new Exception("CrewManager.AddCharacter(Character) not found");
+            new[] {
+                typeof(Character),  //character
+                typeof(bool),       //changeItemTeams
+                typeof(bool)        //createNetworkEvent
+            }) ??
+        throw new Exception("CrewManager.AddCharacter(Character, bool, bool) not found");
+
+    // Where the settings menu commits plugin settings. It calls Apply() on every setting but
+    // Save() only when GameMain.Client is null, so Save() would miss applies made in MP.
+    internal static MethodBase SettingsMenu_ApplyInstalledModChanges =>
+        AccessTools.Method(
+            typeof(SettingsMenu),
+            nameof(SettingsMenu.ApplyInstalledModChanges)) ??
+        throw new Exception("SettingsMenu.ApplyInstalledModChanges() not found");
+}
+
+[HarmonyPatch] //settings were applied locally, re-bake the values they feed
+internal static class SettingsMenuApplyModChanges {
+    private static MethodBase TargetMethod() => PatchTargets.SettingsMenu_ApplyInstalledModChanges;
+
+    private static void Postfix() {
+        YAMJConfig.ReapplyAllXml();
+    }
 }
 
 [HarmonyPatch] //client-side frame tick: timers and input hooks here v ONLY WORKS MID-ROUND
