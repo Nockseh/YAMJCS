@@ -11,7 +11,7 @@
   ArmIKStrength="1"
   HandIKStrength="1"
   FlipDelay="0.2"
-  MirrorLerp="False"
+  MirrorLerp="True"
   WaveAmplitude="1"
   WaveLength="150"
   TailTorque="1"

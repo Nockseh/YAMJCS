@@ -204,7 +204,7 @@ internal static class RaptorClimb {
         bool slide = anim.targetMovement.Y < -0.1f; //edited: removed speed requirement for sliding
         float maxClimbingSpeed = climbFast && !character.Params.ForceSlowClimbing ? anim.RunParams.ClimbSpeed : anim.WalkParams.ClimbSpeed;
         Vector2 tempTargetMovement = anim.TargetMovement;
-        tempTargetMovement.Y = Math.Clamp(tempTargetMovement.Y, slide ? -animParams.SlideSpeed : -maxClimbingSpeed, maxClimbingSpeed * 0.5f); //edited: half upward speed
+        tempTargetMovement.Y = Math.Clamp(tempTargetMovement.Y, slide ? -animParams.SlideSpeed : -maxClimbingSpeed, maxClimbingSpeed * YAMJConfig.ClimbSpeedMultiplier); //edited: half upward speed
         anim.movement = MathUtils.SmoothStep(anim.movement, tempTargetMovement, 0.3f);
         Limb? leftFoot = GetClimbingLimb(LimbType.LeftFoot);
         Limb? rightFoot = GetClimbingLimb(LimbType.RightFoot);

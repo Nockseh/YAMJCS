@@ -55,6 +55,8 @@ internal static class YAMJConfig {
         //combat 
     internal static float PoisonBiteChance => GetFloat("PoisonBiteChance") ?? 0.40f;
     internal static float PoisonBiteNeuro => GetFloat("PoisonBiteNeuro") ?? 5f;
+        //player raptors
+    internal static float ClimbSpeedMultiplier => GetFloat("ClimbSpeedMultiplier") ?? 0.5f;
         //sleep 
     //(XML only) 
     
@@ -159,23 +161,24 @@ internal static class YAMJConfig {
         RegisterFloat("SicMoveBonus",                       0.10f,     0.0f,      1.0f,    0.05f, AsPercentString);
         RegisterFloat("SicAttackBonus",                     0.25f,     0.0f,      2.0f,    0.05f, AsPercentString);
         RegisterFloat("SicStunResist",                       0.5f,     0.0f,      1.0f,    0.05f, AsPercentString);
-
-        // --- Combat ---
-        BeginSettingGroup("Combat");
         RegisterFloat("PoisonBiteChance",                   0.40f,    0.00f,     1.00f,    0.01f, AsPercentString);
         RegisterFloat("PoisonBiteNeuro",                       5f,       0f,      100f,       1f);
 
+        // --- Player Raptors ---
+        BeginSettingGroup("Raptors");
+        RegisterFloat("ClimbSpeedMultiplier", 0.50f, 0.25f, 2.00f, 0.05f);
+        
         // --- Sleep ---
         BeginSettingGroup("Sleep");
-        RegisterFloat("SleepWindupTime",                     5.0f,     0.0f,     30.0f,     0.5f);
-        RegisterFloat("SleepHealSelfDamage",                0.16f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealSelfBurn",                  0.10f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealSelfBleeding",              0.06f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealSelfBloodLoss",             0.10f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealOthersDamage",              0.08f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealOthersBurn",                0.05f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealOthersBleeding",            0.03f,    0.00f,     1.00f,    0.01f);
-        RegisterFloat("SleepHealOthersBloodLoss",           0.05f,    0.00f,     1.00f,    0.01f);
+        RegisterFloat("SleepWindupTime",           5.0f,  0.0f, 30.0f,  0.5f);
+        RegisterFloat("SleepHealSelfDamage",      0.16f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealSelfBurn",        0.10f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealSelfBleeding",    0.06f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealSelfBloodLoss",   0.10f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealOthersDamage",    0.08f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealOthersBurn",      0.05f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealOthersBleeding",  0.03f, 0.00f, 1.00f, 0.01f);
+        RegisterFloat("SleepHealOthersBloodLoss", 0.05f, 0.00f, 1.00f, 0.01f);
 
         // --- Client-only ---
         #if CLIENT

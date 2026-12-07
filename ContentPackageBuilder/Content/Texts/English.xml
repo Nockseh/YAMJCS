@@ -8,6 +8,7 @@
   <YAMJCS.SettingGroup.Combat>Combat</YAMJCS.SettingGroup.Combat>
   <YAMJCS.SettingGroup.Sleep>Sleep</YAMJCS.SettingGroup.Sleep>
   <YAMJCS.SettingGroup.Client>Client</YAMJCS.SettingGroup.Client>
+  <YAMJCS.SettingGroup.Raptors>Player Raptors</YAMJCS.SettingGroup.Raptors>
 
   <!--region Client Settings -->
   <YAMJCS.RaptorVisionKey.DisplayName>Raptor Vision Keybind</YAMJCS.RaptorVisionKey.DisplayName>
@@ -205,13 +206,16 @@ example: 0.25 = +25% damage.</YAMJCS.SicAttackBonus.Tooltip>
   <YAMJCS.SicStunResist.DisplayName>(Bond with Captain) Sic 'Em Stun Resistance</YAMJCS.SicStunResist.DisplayName>
   <YAMJCS.SicStunResist.Tooltip>Stun resistance a raptor gains while sicced.
 example: 0.5 = 50% stun resist.</YAMJCS.SicStunResist.Tooltip>
-
-    <!--combat-->
+  
   <YAMJCS.PoisonBiteChance.DisplayName>(Bond with Doctor) Poison Bite Chance</YAMJCS.PoisonBiteChance.DisplayName>
   <YAMJCS.PoisonBiteChance.Tooltip>Chance (percent) for bite attacks to also inflict Neurotoxin.</YAMJCS.PoisonBiteChance.Tooltip>
   
   <YAMJCS.PoisonBiteNeuro.DisplayName>(Bond with Doctor) Poison Bite Neurotoxin</YAMJCS.PoisonBiteNeuro.DisplayName>
   <YAMJCS.PoisonBiteNeuro.Tooltip>Strength of the Neurotoxin affliction applied by a poison bite.</YAMJCS.PoisonBiteNeuro.Tooltip>
+  
+    <!--raptors-->
+  <YAMJCS.ClimbSpeedMultiplier.DisplayName>Climb Speed Multiplier</YAMJCS.ClimbSpeedMultiplier.DisplayName>
+  <YAMJCS.ClimbSpeedMultiplier.Tooltip>Multiplier for upwards climbing speed of mudraptors. Sliding down a ladder has a 2.0 multiplier.</YAMJCS.ClimbSpeedMultiplier.Tooltip>
 
     <!--sleep-->
   <YAMJCS.SleepWindupTime.DisplayName>Sleep Wind-up Time</YAMJCS.SleepWindupTime.DisplayName>
