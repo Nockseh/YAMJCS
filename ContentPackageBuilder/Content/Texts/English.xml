@@ -445,10 +445,6 @@ Reduces movement speed by 25% while worn.</entitydescription.yamjBackpackCaravan
   <!--Other items-->
   <entityname.yamjArmorRemover>Mudraptor Armor Remover</entityname.yamjArmorRemover>
   <entitydescription.yamjArmorRemover>A special tool for removing armor from your friendly mudraptors.</entitydescription.yamjArmorRemover>
-  <entityname.jumpTalentItem>Jump Serum</entityname.jumpTalentItem>
-  <entitydescription.jumpTalentItem>After injecting this, you gain the ability to jump by ragdolling. Very useful for mudraptors.</entitydescription.jumpTalentItem>
-  <talentname.yamjJump>Jump</talentname.yamjJump>
-  <talentdescription.yamjJump>yump!</talentdescription.yamjJump>
   <entityname.yamjRiotShield>Mudraptor Shield</entityname.yamjRiotShield>
   <entitydescription.yamjRiotShield>A shield made of mudraptor shell, capable of stopping small arms fire.</entitydescription.yamjRiotShield>
   <entityname.raptorHeadset>QuickChat Headset</entityname.raptorHeadset>

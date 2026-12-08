@@ -1,35 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Talents>
-
-  <!--Non-Tree Talents-->
-  <Talent identifier="yamjJump">
-    <Description tag="talentdescription.yamjJump" />
-    <Icon texture="%ModDir%/Content/Job/YAMJTalentsIcons.png" sheetindex="0,0" sheetElementSize="128,128" />
-    <AbilityGroupEffect abilityEffectType="OnRagdoll">
-      <Conditions>
-        <AbilityConditionInWater invert="true" />
-      </Conditions>
-      <Abilities>
-        <CharacterAbilityApplyStatusEffects>
-          <StatusEffects>
-            <StatusEffect type="OnAbility" target="Character" multiplyAfflictionsByMaxVitality="true">
-              <Affliction identifier="dashing" amount="1.0" />
-            </StatusEffect>
-          </StatusEffects>
-        </CharacterAbilityApplyStatusEffects>
-      </Abilities>
-    </AbilityGroupEffect>
-    <AbilityGroupEffect abilityEffectType="None">
-      <Abilities>
-        <CharacterAbilityGiveFlag flagType="MoveNormallyWhileDragging" />
-      </Abilities>
-    </AbilityGroupEffect>
-    <AbilityGroupInterval>
-      <Abilities>
-        <CharacterAbilityApplyForce maxVelocity="10" force="60" afflictionIdentifier="dashing" />
-      </Abilities>
-    </AbilityGroupInterval>
-  </Talent>
   
   <!--Speech-->
   <Talent identifier="yamjSpeechBasic">

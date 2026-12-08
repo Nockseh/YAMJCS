@@ -19,7 +19,6 @@
       <Item identifier="raptorStartItem" equip="true" outfit="true" />
       <Item identifier="idcard" equip="true" showPreview="false" />
       <Item identifier="headset" equip="true" showPreview="false" />
-      <Item identifier="jumpTalentItem" equip="true" />
       <PreviewSprites dims="120,109">
         <sprite texture="%ModDir%/Content/Job/YAMJIcons.png" sourceRect="256,0,100,100" offset="0,0" />
       </PreviewSprites>
@@ -29,7 +28,6 @@
       <Item identifier="raptorStartItem" equip="true" outfit="true" />
       <Item identifier="idcard" equip="true" showPreview="false" />
       <Item identifier="headset" equip="true" showPreview="false" />
-      <Item identifier="jumpTalentItem" equip="true" />
       <PreviewSprites dims="120,109">
         <sprite texture="%ModDir%/Content/Job/YAMJIcons.png" sourceRect="256,0,100,100" offset="0,0" />
       </PreviewSprites>

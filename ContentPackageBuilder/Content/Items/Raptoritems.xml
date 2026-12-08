@@ -196,45 +196,6 @@
     </Wearable>
   </Item>
   
-  <Item name="" identifier="jumpTalentItem" category="Medical" maxStackSize="8" tags="smallitem,chem,medical,syringe" description="" useInHealthInterface="true" scale="0.5" impactSoundTag="impact_metal_light">
-    <PreferredContainer primary="medcab" />
-    <Fabricate suitableFabricators="medicalfabricator" requiredTime="50" amount="1">
-      <RequiredSkill identifier="medical" level="25" />
-      <RequiredItem identifier="organicfiber" />
-    </Fabricate>
-    <Deconstruct time="25" />
-    <InventoryIcon texture="Content/Items/Medical/Medicines.png" sourceRect="448,256,64,64" origin="0.5,0.5" />
-    <Sprite texture="Content/Items/Medical/Medicines.png" sourceRect="303,310,35,67" depth="0.6" origin="0.5,0.5" />
-    <Body width="35" height="65" density="15" />
-    <!--
-	<MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="-5,0" holdangle="220" reload="1.0" msg="ItemMsgPickUpSelect">
-      <StatusEffect type="OnUse" target="This" Condition="-100.0" disabledeltatime="true" />
-      <StatusEffect type="OnFailure" target="This" Condition="-100.0" disabledeltatime="true" />
-      <RequiredSkill identifier="medical" level="35" />
-      <StatusEffect tags="medical" type="OnUse" target="Character">
-        <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
-        <GiveTalentInfo giverandom="true" talentidentifiers="YAMJJump" />
-      </StatusEffect>
-      <StatusEffect tags="medical" type="OnFailure" target="Character">
-        <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
-        <GiveTalentInfo giverandom="true" talentidentifiers="YAMJJump" />
-      </StatusEffect>
-      <StatusEffect type="OnBroken" target="This">
-        <Remove />
-      </StatusEffect>
-    </MeleeWeapon>
-	-->
-    <MeleeWeapon slots="Any,RightHand+LeftHand" aimable="false" aimPos="40,-20" handle1="5,0" holdAngle="260" swingAmount="0,3" swingSpeed="0.5" swingWhenAiming="true" msg="ItemMsgPickUpSelect">
-      <StatusEffect type="OnSecondaryUse" target="This" condition="-30.0" />
-      <StatusEffect type="OnSecondaryUse" target="This,Character" disableDeltaTime="true">
-        <Conditional condition="lte 0" />
-        <GiveTalentInfo giveRandom="true" talentIdentifiers="yamjJump" />
-        <RemoveItem />
-      </StatusEffect>
-    </MeleeWeapon>
-    <Wearable slots="Head" msg="ItemMsgEquipSelect" canBeSelected="false" canBePicked="true" pickKey="Select" />
-  </Item>
-  
   <!-- Backpacks -->
   <Item name="Mudraptor Backpack" identifier="yamjBackpack" category="Equipment" tags="bigitem,mobilecontainer,yamjraptoronly" cargoContainerIdentifier="metalcrate" showContentsInTooltip="true" scale="0.5" fireProof="true" description="" impactSoundTag="impact_metal_heavy">
     <PreferredContainer primary="engcab" />
