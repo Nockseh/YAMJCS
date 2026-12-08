@@ -7,16 +7,16 @@
         <TalentOption identifier="yamjSpeechBasic" />
         <TalentOption identifier="yamjSleepTime" />
         <TalentOption identifier="yamjFlare" />
-        <TalentOption identifier="yamjArmor" />
         <TalentOption identifier="yamjBackpack" />
+        <TalentOption identifier="yamjCanOpener" />
       </TalentOptions>
-      <TalentOptions requiredTalents="2" maxChosenTalents="5">
+      <TalentOptions requiredTalents="2" maxChosenTalents="6">
         <TalentOption identifier="yamjGuardianAngel" />
         <TalentOption identifier="yamjVouch" />
         <TalentOption identifier="yamjBestFriend" />
         <TalentOption identifier="yamjSpeechAdvanced" />
         <TalentOption identifier="yamjEgg" />
-        <TalentOption identifier="yamjCanOpener" />
+        <TalentOption identifier="yamjArmor" />
       </TalentOptions>
     </SubTree>
     <!-- Hired Claw -->

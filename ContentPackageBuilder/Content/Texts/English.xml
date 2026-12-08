@@ -216,8 +216,30 @@ example: 0.5 = 50% stun resist.</YAMJCS.SicStunResist.Tooltip>
     <!--raptors-->
   <YAMJCS.ClimbSpeedMultiplier.DisplayName>Climb Speed Multiplier</YAMJCS.ClimbSpeedMultiplier.DisplayName>
   <YAMJCS.ClimbSpeedMultiplier.Tooltip>Multiplier for upwards climbing speed of mudraptors. Sliding down a ladder has a 2.0 multiplier.</YAMJCS.ClimbSpeedMultiplier.Tooltip>
-
-    <!--sleep-->
+  
+  <YAMJCS.MaxVitality.DisplayName>Max Vitality</YAMJCS.MaxVitality.DisplayName>
+  <YAMJCS.MaxVitality.Tooltip>Base max health of player raptors. Humans have 100.</YAMJCS.MaxVitality.Tooltip>
+  
+  <YAMJCS.Incoming_bitewounds.DisplayName>Incoming Bite Wounds</YAMJCS.Incoming_bitewounds.DisplayName>
+  <YAMJCS.Incoming_blunttrauma.DisplayName>Incoming Blunt Force Trauma</YAMJCS.Incoming_blunttrauma.DisplayName>
+  <YAMJCS.Incoming_explosiondamage.DisplayName>Incoming Deep Tissue Injury</YAMJCS.Incoming_explosiondamage.DisplayName>
+  <YAMJCS.Incoming_gunshotwound.DisplayName>Incoming Gunshot Wounds</YAMJCS.Incoming_gunshotwound.DisplayName>
+  <YAMJCS.Incoming_lacerations.DisplayName>Incoming Lacerations</YAMJCS.Incoming_lacerations.DisplayName>
+  <YAMJCS.Incoming_stun.DisplayName>Incoming Stun</YAMJCS.Incoming_stun.DisplayName>
+  <YAMJCS.Incoming_burn.DisplayName>Incoming Burn</YAMJCS.Incoming_burn.DisplayName>
+  <YAMJCS.Incoming_acidburn.DisplayName>Incoming Acid Burn</YAMJCS.Incoming_acidburn.DisplayName>
+  <YAMJCS.Incoming_bleeding.DisplayName>Incoming Bleeding</YAMJCS.Incoming_bleeding.DisplayName>
+  <YAMJCS.Incoming_bitewounds.Tooltip>Global multiplier for bite damage dealt against player raptors.</YAMJCS.Incoming_bitewounds.Tooltip>
+  <YAMJCS.Incoming_blunttrauma.Tooltip>Global multiplier for blunt damage dealt against player raptors.</YAMJCS.Incoming_blunttrauma.Tooltip>
+  <YAMJCS.Incoming_explosiondamage.Tooltip>Global multiplier for explosion damage dealt against player raptors.</YAMJCS.Incoming_explosiondamage.Tooltip>
+  <YAMJCS.Incoming_gunshotwound.Tooltip>Global multiplier for gunshot damage dealt against player raptors.</YAMJCS.Incoming_gunshotwound.Tooltip>
+  <YAMJCS.Incoming_lacerations.Tooltip>Global multiplier for laceration damage dealt against player raptors.</YAMJCS.Incoming_lacerations.Tooltip>
+  <YAMJCS.Incoming_stun.Tooltip>Global multiplier for stun dealt against player raptors.</YAMJCS.Incoming_stun.Tooltip>
+  <YAMJCS.Incoming_burn.Tooltip>Global multiplier for burn damage dealt against player raptors.</YAMJCS.Incoming_burn.Tooltip>
+  <YAMJCS.Incoming_acidburn.Tooltip>Global multiplier for acid burn damage dealt against player raptors.</YAMJCS.Incoming_acidburn.Tooltip>
+  <YAMJCS.Incoming_bleeding.Tooltip>Global multiplier for bleeding damage (not blood loss) dealt against player raptors.</YAMJCS.Incoming_bleeding.Tooltip>
+  
+  <!--sleep-->
   <YAMJCS.SleepWindupTime.DisplayName>Sleep Wind-up Time</YAMJCS.SleepWindupTime.DisplayName>
   <YAMJCS.SleepWindupTime.Tooltip>The amount of time, in seconds, it takes for raptors to fall asleep (talent required).</YAMJCS.SleepWindupTime.Tooltip>
 

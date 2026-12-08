@@ -3,5 +3,8 @@
     <PlatformName>Linux</PlatformName>
     <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ClientSource\DupDebug.cs" />
+  </ItemGroup>
   <Import Project="ClientItems.props" />
 </Project>

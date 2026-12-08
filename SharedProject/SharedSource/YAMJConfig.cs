@@ -57,6 +57,16 @@ internal static class YAMJConfig {
     internal static float PoisonBiteNeuro => GetFloat("PoisonBiteNeuro") ?? 5f;
         //player raptors
     internal static float ClimbSpeedMultiplier => GetFloat("ClimbSpeedMultiplier") ?? 0.5f;
+    internal static float MaxVitality => GetFloat("MaxVitality") ?? 250f;
+    internal static float Incoming_bitewounds => GetFloat("Incoming_bitewounds") ?? 1.00f;
+    internal static float Incoming_blunttrauma => GetFloat("Incoming_blunttrauma") ?? 1.00f;
+    internal static float Incoming_explosiondamage => GetFloat("Incoming_explosiondamage") ?? 1.00f;
+    internal static float Incoming_gunshotwound => GetFloat("Incoming_gunshotwound") ?? 1.00f;
+    internal static float Incoming_lacerations => GetFloat("Incoming_lacerations") ?? 1.00f;
+    internal static float Incoming_stun => GetFloat("Incoming_stun") ?? 1.00f;
+    internal static float Incoming_burn => GetFloat("Incoming_burn") ?? 1.00f;
+    internal static float Incoming_acidburn => GetFloat("Incoming_acidburn") ?? 1.00f;
+    internal static float Incoming_bleeding => GetFloat("Incoming_bleeding") ?? 1.00f;
         //sleep 
     //(XML only) 
     
@@ -166,7 +176,17 @@ internal static class YAMJConfig {
 
         // --- Player Raptors ---
         BeginSettingGroup("Raptors");
-        RegisterFloat("ClimbSpeedMultiplier", 0.50f, 0.25f, 2.00f, 0.05f);
+        RegisterFloat("ClimbSpeedMultiplier",     0.50f, 0.25f,  2.00f, 0.05f);
+        RegisterFloat("MaxVitality",              250f,    50f,  1500f,   10f, AsIntegerString);
+        RegisterFloat("Incoming_bitewounds",      1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_blunttrauma",     1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_explosiondamage", 1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_gunshotwound",    1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_lacerations",     1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_stun",            1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_burn",            1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_acidburn",        1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
+        RegisterFloat("Incoming_bleeding",        1.00f, 0.00f, 10.00f, 0.05f, AsPercentString);
         
         // --- Sleep ---
         BeginSettingGroup("Sleep");
@@ -208,7 +228,7 @@ internal static class YAMJConfig {
 
             _ = new GUITextBlock(
                 new RectTransform(new Vector2(1f, 0.08f), content.RectTransform),
-                (RichString)SettingGroupHeader(group.Key),
+                (RichString)(" " + SettingGroupHeader(group.Key)),
                 textColor: GUIStyle.TextColorNormal,
                 font: GUIStyle.LargeFont,
                 textAlignment: Alignment.BottomLeft,
@@ -221,6 +241,20 @@ internal static class YAMJConfig {
         }
     }
     #endif
+
+    internal static float GetIncomingMultiplier(AfflictionPrefab afflictionPrefab) {
+        Identifier id = afflictionPrefab.Identifier;
+        if (id == "bitewounds".ToIdentifier()) { return Incoming_bitewounds; }
+        if (id == "blunttrauma".ToIdentifier()) { return Incoming_blunttrauma; }
+        if (id == "explosiondamage".ToIdentifier()) { return Incoming_explosiondamage; }
+        if (id == "gunshotwound".ToIdentifier()) { return Incoming_gunshotwound; }
+        if (id == "lacerations".ToIdentifier()) { return Incoming_lacerations; }
+        if (id == "burn".ToIdentifier()) { return Incoming_burn; }
+        if (id == "acidburn".ToIdentifier()) { return Incoming_acidburn; }
+        if (id == "bleeding".ToIdentifier()) { return Incoming_bleeding; }
+        if (id == "stun".ToIdentifier()) { return Incoming_stun; }
+        return 1f;
+    }
 
     private static LocalizedString Label(string name) =>
         TextManager.Get($"YAMJCS.{name}.DisplayName").Fallback(name);

@@ -33,7 +33,7 @@
         <!-- HealthID1 -->
         <Sprite texture="%ModDir%/Content/Characters/Mudraptor_player/mudraptor_healthUI.png" sourcerect="182,0,182,378" highlightarea="75,70,107,176" origin="0.5,0.5" />
         <Highlightsprite texture="%ModDir%/Content/Characters/Mudraptor_player/mudraptor_healthUI.png" sourcerect="182,512,182,378" />
-        <VitalityMultiplier type="damage" multiplier="0.9" />
+        <VitalityMultiplier type="damage" multiplier="1" />
       </Limb>
       <Limb name="Legs">
         <!-- HealthID2 -->

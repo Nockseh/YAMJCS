@@ -16,8 +16,14 @@
       <Item identifier="ballisticfiber" />
     </Deconstruct>
     <Wearable limbType="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,gunshotwound,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <sprite name="Mudraptor Clown Mask Wearable" texture="%ModDir%/Content/Items/MudraptorClownClothing.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" sourceRect="530,167,267,103" origin="0.55,0.65" />
       <StatusEffect tags="clown" type="OnWearing" target="Character" hideFace="true" duration="0.1" stackable="false" />
     </Wearable>
@@ -37,8 +43,14 @@
       <Item identifier="ballisticfiber" />
     </Deconstruct>
     <Wearable limbType="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,gunshotwound,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.1" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <sprite name="Mudraptor Clown Mask2 Wearable" texture="%ModDir%/Content/Items/MudraptorClownClothing.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" sourceRect="0,0,230,86" origin="0.5,0.6" />
       <sprite name="Mudraptor Clown Jaw Wearable" texture="%ModDir%/Content/Items/MudraptorClownClothing.png" limb="Jaw" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" sourceRect="6,90,148,54" origin="0.5,0.5" />
       <StatusEffect tags="clown" type="OnWearing" target="Character" hideFace="true" duration="0.1" stackable="false" />
@@ -65,8 +77,14 @@
     <Sprite name="Mudraptor Clown Mask2" texture="%ModDir%/Content/Items/MudraptorClownClothing.png" depth="0.6" sourceRect="3,3,227,83" origin="0.5,0.5" scale="0.5" />
     <Body width="40" radius="30" density="15" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,gunshotwound,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.1" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <sprite name="Mudraptor Clown Mask2 Wearable" texture="%ModDir%/Content/Items/MudraptorClownClothing.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" sourceRect="0,0,230,86" origin="0.5,0.6" />
       <sprite name="Mudraptor Clown Jaw Wearable" texture="%ModDir%/Content/Items/MudraptorClownClothing.png" limb="Jaw" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" sourceRect="6,90,148,54" origin="0.5,0.5" />
       <StatusEffect tags="clown" type="OnWearing" target="Character" hideFace="true" duration="0.1" stackable="false">
@@ -129,8 +147,10 @@
     <Sprite name="Mudraptor Helmet" texture="%ModDir%/Content/Characters/Mudraptor_player/Mudraptor.png" sourceRect="356,260,217,84" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionTypes="damage" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="damage" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="burn" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="stun" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
       <sprite name="Mudraptor Helmet Wearable" texture="%ModDir%/Content/Characters/Mudraptor_player/Mudraptor.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="356,260,217,84" origin="0.5,0.6" />
       <StatusEffect type="OnWearing" target="Character">
         <Conditional isHuman="true" />
@@ -158,9 +178,14 @@
     <Sprite name="Mudraptor Pirate Helmet" texture="%ModDir%/Content/Items/MudraptorClothing.png" sourceRect="3,3,227,83" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.1" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.15" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <SkillModifier skillIdentifier="weapons" skillValue="10" />
       <SkillModifier skillIdentifier="helm" skillValue="15" />
       <sprite name="Mudraptor Pirate Helmet Wearable" texture="%ModDir%/Content/Items/MudraptorClothing.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="3,3,227,83" origin="0.5,0.6" />
@@ -192,8 +217,14 @@
     <Sprite name="Mudraptor Helmet" texture="Content/Characters/Variants/Mudraptor_veteran/Mudraptor_veteran.png" sourceRect="356,260,217,84" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionTypes="damage" armorSector="0.0,360.0" damageMultiplier="0.15" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.05" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.3" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="bitewounds" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="blunttrauma" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="explosiondamage" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="gunshotwound" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="lacerations" />
+      <damagemodifier afflictionTypes="burn" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="stun" armorSector="0.0,360.0" damageMultiplier="0.4" damageSound="LimbArmor" deflectProjectiles="true" />
       <sprite name="Mudraptor Veteran Helmet Wearable" texture="Content/Characters/Variants/Mudraptor_veteran/Mudraptor_veteran.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="356,260,217,84" origin="0.5,0.6" />
       <sprite name="Mudraptor Veteran Jaw Wearable" texture="Content/Characters/Variants/Mudraptor_veteran/Mudraptor_veteran.png" limb="Jaw" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="401,353,159,60" origin="0.455,0.557" />
       <StatusEffect type="OnWearing" target="Character">
@@ -222,8 +253,14 @@
     <Sprite name="Mudraptor Helmet" texture="%ModDir%/Content/Characters/Mudraptor_player/Mudraptor.png" sourceRect="356,260,217,84" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionTypes="damage" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="burn" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="stun" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="bitewounds" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="blunttrauma" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="explosiondamage" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="gunshotwound" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="lacerations" />
       <sprite name="Mudraptor Helmet Wearable" texture="%ModDir%/Content/Characters/Mudraptor_player/Mudraptor.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="356,260,217,84" origin="0.5,0.6" />
       <StatusEffect type="OnWearing" target="Character">
         <Conditional isHuman="true" />
@@ -253,9 +290,14 @@
     <Sprite name="Mudraptor Pirate Helmet" texture="%ModDir%/Content/Items/MudraptorClothing.png" sourceRect="3,3,227,83" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.1" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.15" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <SkillModifier skillIdentifier="weapons" skillValue="10" />
       <SkillModifier skillIdentifier="helm" skillValue="15" />
       <sprite name="Mudraptor Pirate Helmet Wearable" texture="%ModDir%/Content/Items/MudraptorClothing.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="3,3,227,83" origin="0.5,0.6" />
@@ -289,8 +331,14 @@
     <Sprite name="Mudraptor Helmet" texture="Content/Characters/Variants/Mudraptor_veteran/Mudraptor_veteran.png" sourceRect="356,260,217,84" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionTypes="damage" armorSector="0.0,360.0" damageMultiplier="0.15" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.05" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="bitewounds" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="blunttrauma" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="explosiondamage" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="gunshotwound" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" afflictionIdentifiers="lacerations" />
+      <damagemodifier afflictionTypes="burn" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="stun" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
       <sprite name="Mudraptor Veteran Helmet Wearable" texture="Content/Characters/Variants/Mudraptor_veteran/Mudraptor_veteran.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="356,260,217,84" origin="0.5,0.6" />
       <sprite name="Mudraptor Veteran Jaw Wearable" texture="Content/Characters/Variants/Mudraptor_veteran/Mudraptor_veteran.png" limb="Jaw" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="401,353,159,60" origin="0.455,0.557" />
       <StatusEffect type="OnWearing" target="Character">
@@ -321,9 +369,14 @@
     <Sprite name="Mudraptor Med Helmet" texture="%ModDir%/Content/Characters/Mudraptor_player/Medraptor.png" sourceRect="356,260,217,84" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.1" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.15" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <sprite name="Mudraptor Med Helmet Wearable" texture="%ModDir%/Content/Characters/Mudraptor_player/Medraptor.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="356,260,217,84" origin="0.5,0.6" />
       <StatusEffect type="OnWearing" target="Character">
         <Conditional isHuman="true" />
@@ -353,9 +406,14 @@
     <Sprite name="Mudraptor Engi Helmet" texture="%ModDir%/Content/Characters/Mudraptor_player/Engiraptor.png" sourceRect="356,260,217,84" depth="0.6" origin="0.5,0.5" />
     <Body radius="30" density="50" />
     <Wearable slots="Any,Head" armorValue="20.0" msg="ItemMsgPickUpSelect">
-      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.1" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionIdentifiers="blunttrauma,lacerations,bitewounds" armorSector="0.0,360.0" damageMultiplier="0.2" damageSound="LimbArmor" deflectProjectiles="true" />
-      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.15" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="gunshotwound" armorSector="0.0,360.0" damageMultiplier="0.5" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionTypes="bleeding" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="bitewounds" armorSector="0.0,360.0" damageMultiplier="0.8" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="blunttrauma" armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="explosiondamage" armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier afflictionIdentifiers="lacerations" armorSector="0.0,360.0" damageMultiplier="0.7" damageSound="LimbArmor" deflectProjectiles="true" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.75" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="burn" />
+      <damagemodifier armorSector="0.0,360.0" damageMultiplier="0.6" damageSound="LimbArmor" deflectProjectiles="true" afflictionTypes="stun" />
       <sprite name="Mudraptor Med Helmet Wearable" texture="%ModDir%/Content/Characters/Mudraptor_player/Engiraptor.png" limb="Head" inheritLimbDepth="true" inheritScale="true" ignoreLimbScale="false" scale="1" hideWearablesOfType="Hair" sourceRect="356,260,217,84" origin="0.5,0.6" />
       <StatusEffect type="OnWearing" target="Character">
         <Conditional isHuman="true" />
